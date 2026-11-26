@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f5a3a">
+<title>Таёжный домик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a build guide you keep open on the phone while playing
+   IDEA a Minecraft blueprint booklet with tabs: the house, the layers, the blocks, the plan
+   PICTURE the house front drawn from block data; the layer grid drawn as large as the phone allows
+   COLOUR taiga: spruce-green band, warm spruce wood, grey cobble roof, gold accent
+   TYPE Pixelify Sans for titles and figures + Rubik for text
+   LAYOUT one tab at a time, tab bar at the bottom for the thumb; wide screens get the same tabs, centred */
+:root{color-scheme:light dark;--bg:light-dark(#e9f1e4,#0f1a16);--ink:light-dark(#16211b,#eef4ef);--panel:light-dark(#fffdf8,#17241f);--line:light-dark(#d6dccd,#2b3d35);--mut:light-dark(#57655c,#a7b8ae);--band:#2f5a3a;--soil:#7a4a2b;--acc:light-dark(#2f6b3e,#7fd08f);--gold:light-dark(#a86a00,#f2b632);--cell:light-dark(#f3f0e6,#1d2c26)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,.px{font-family:"Pixelify Sans",Rubik,sans-serif}
+header{background:var(--band);border-bottom:8px solid var(--soil);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+header .in{max-width:900px;margin:auto}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:0}
+header p{margin:2px 0 0;opacity:.9;font-size:14px}
+main{max-width:900px;margin:auto;padding:16px}
+.tab{display:none}
+.tab.on{display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+h2{font-size:24px;line-height:1.1;margin:0 0 10px}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.house{aspect-ratio:23/17;border-radius:8px;overflow:hidden;background:linear-gradient(light-dark(#cfe6f5,#16263a),light-dark(#eef6fb,#1b2f3d))}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
+.big{font:700 clamp(38px,9vw,56px)/1 "Pixelify Sans",sans-serif;color:var(--gold)}
+.nums span{color:var(--mut);font-size:14px}
+.nums b{font:700 24px "Pixelify Sans",sans-serif}
+p{margin:0}
+.mut{color:var(--mut);font-size:14px}
+.bar{display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+.bar button{min-width:52px;height:52px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 22px Rubik,sans-serif;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.bar button:active{background:var(--line)}
+.bar .rot{font-size:14px;font-weight:500;padding:0 10px}
+.lv{flex:1;text-align:center;line-height:1.15}
+.lv b{display:block;font:700 22px "Pixelify Sans",sans-serif}
+.lv span{font-size:13px;color:var(--mut)}
+.stage{height:calc(100svh - 230px);min-height:300px;max-height:900px;border-radius:8px;background:var(--cell);touch-action:pan-y}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.leg li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center}
+.leg svg{width:28px;height:28px}
+.leg b,.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--band);height:36px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line)}
+.list label{display:grid;grid-template-columns:24px 18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;cursor:pointer}
+.list input,.todo input{width:22px;height:22px;accent-color:var(--band);margin:0}
+.sw{width:18px;height:18px;border:2px solid rgba(0,0,0,.25)}
+.list small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.list .n{text-align:right}
+.list .n b{font-size:18px}
+.list .n small{text-align:right}
+.list input:checked~span{opacity:.45;text-decoration:line-through}
+.prog{height:10px;background:var(--bg);border-radius:5px;overflow:hidden;margin:4px 0 6px}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:9px 2px;cursor:pointer}
+.todo input{flex:none;margin-top:1px}
+.todo input:checked+span{text-decoration:line-through;color:var(--mut)}
+.reset{margin-top:10px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;min-height:40px;padding:0 12px;font:14px Rubik,sans-serif;cursor:pointer}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 2px 6px;min-height:60px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500}
+nav.tabs svg{width:24px;height:24px}
+nav.tabs a[aria-current=page]{color:var(--acc)}
+nav.tabs a[aria-current=page] svg{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(min-width:760px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Таёжный домик</h1><p id="sub"></p></div></header>
+<main>
+  <section class="tab" id="house">
+    <div class="fig house"><svg id="front" role="img" aria-label="Дом спереди"></svg></div>
+    <div class="card nums">
+      <div><div class="big" id="tot"></div><span>блоков и предметов</span></div>
+      <div><b>19 × 7</b><br><span>сам дом, высота 14</span></div>
+      <div><b>23 × 11</b><br><span>площадка с крыльцом и навесом</span></div>
+      <div><b id="stk"></b><br><span>если собрать всё заранее</span></div>
+    </div>
+    <div class="card">
+      <h2>Что за дом</h2>
+      <p>Таёжный стартовый дом по мотивам постройки KoalaBuilds. Стены из еловых досок, углы и колонна из обтёсанных еловых брёвен, крыша из булыжника с гранитным краем, фундамент из каменных кирпичей. Слева крыльцо с двойной дверью, справа окна, клумба с ягодами и навес.</p>
+      <p class="mut" style="margin-top:8px">Размеры прикинуты по картинке. Задняя стена и боковые окна додуманы, интерьера в плане нет.</p>
+    </div>
+  </section>
+
+  <section class="tab" id="build">
+    <div class="bar">
+      <button type="button" id="prev" aria-label="Слой ниже">◀</button>
+      <div class="lv"><b id="lname"></b><span id="lsub"></span></div>
+      <button type="button" id="next" aria-label="Слой выше">▶</button>
+      <button type="button" class="rot" id="rot">Повернуть</button>
+    </div>
+    <div class="fig stage" id="stage"><svg id="grid" role="img" aria-label="Слой сверху"></svg></div>
+    <input type="range" id="rng" min="0" max="13" value="0" aria-label="Выбор слоя">
+    <p class="mut" id="hint"></p>
+    <div class="card"><ul class="leg" id="leg"></ul></div>
+  </section>
+
+  <section class="tab" id="blocks">
+    <div class="card">
+      <h2>Что добыть</h2>
+      <div class="prog"><i id="p-raw"></i></div>
+      <ul class="list" id="raw"></ul>
+      <p class="mut" style="margin-top:10px">Камнерез: 1 блок → 1 ступень или 2 полублока. 1 бревно → 4 доски.</p>
+    </div>
+    <div class="card">
+      <h2>Что поставить</h2>
+      <div class="prog"><i id="p-items"></i></div>
+      <ul class="list" id="items"></ul>
+    </div>
+  </section>
+
+  <section class="tab" id="plan">
+    <div class="card">
+      <h2>План на игру</h2>
+      <div class="prog"><i id="p-plan"></i></div>
+      <ul class="todo" id="todo"></ul>
+      <button type="button" class="reset" id="reset">Сбросить все галочки</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Разделы">
+  <a href="#house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Дом</a>
+  <a href="#build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></svg>Стройка</a>
+  <a href="#blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Блоки</a>
+  <a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 6 2 2 4-4"/><path d="m4 13 2 2 4-4"/><path d="M13 6h8M13 13h8M4 20h17"/></svg>План</a>
+</nav>
+
+<script>
+{
+const T={
+ sb:{n:'Каменные кирпичи',c:'#8e8e8e'},ch:{n:'Резные каменные кирпичи',c:'#a9a9a9'},sbs:{n:'Ступени из каменного кирпича',c:'#7e7e7e',s:'stair'},
+ sp:{n:'Еловые доски',c:'#9b6a3b'},lg:{n:'Обтёсанное еловое бревно',c:'#c08a52'},ssl:{n:'Еловый полублок',c:'#9b6a3b',s:'slabT'},
+ cb:{n:'Булыжник',c:'#6f6f74'},cbs:{n:'Ступени из булыжника',c:'#66666b',s:'stair'},cbl:{n:'Полублоки из булыжника',c:'#7a7a80',s:'slabB'},
+ gr:{n:'Гранит',c:'#cfae98'},grs:{n:'Гранитные ступени',c:'#c9a690',s:'stair'},grl:{n:'Гранитные полублоки',c:'#d8bba7',s:'slabB'},
+ gp:{n:'Стеклянная панель',c:'#a9dcee',s:'pane'},dr:{n:'Еловая дверь',c:'#6e4a2a',s:'door'},
+ fn:{n:'Еловый забор',c:'#7a522c',s:'fence'},td:{n:'Еловый люк',c:'#a0703f',s:'trap'},
+ bb:{n:'Куст сладких ягод',c:'#3e7a32',s:'bush'},ln:{n:'Фонарь',c:'#f3b54a',s:'lantern'},chn:{n:'Цепь',c:'#69707e',s:'chain'}
+};
+const X0=0,X1=22,Z0=-2,Z1=8,Y1=13;
+const B=new Map();
+const k=(x,y,z)=>x+','+y+','+z;
+const set=(x,y,z,t,d)=>B.set(k(x,y,z),{t,d});
+const del=(x,y,z)=>B.delete(k(x,y,z));
+
+// 1 фундамент, пол, крыльцо
+for(let x=1;x<=19;x++)for(let z=1;z<=7;z++)set(x,0,z,(x==1||x==19||z==1||z==7)?'sb':'sp');
+for(let x=1;x<=8;x++)for(let z=-1;z<=0;z++)set(x,0,z,'sb');
+set(1,0,-1,'ch');set(8,0,-1,'ch');
+set(5,0,-2,'sbs','B');set(6,0,-2,'sbs','B');
+// 2 стены: левая часть до x=8, колонна 9-10, правая 11-19
+const top=x=>x<=8?3:x>=11?5:10;
+for(let x=1;x<=19;x++)for(const z of[1,7])for(let y=1;y<=top(x);y++)set(x,y,z,(x==1||x==19||x==9||x==10)?'lg':'sp');
+for(const x of[1,19])for(let z=2;z<=6;z++)for(let y=1;y<=top(x);y++)set(x,y,z,'sp');
+// 3 крыша: [высота, s=полублок / t=ступень]
+const RL={0:[4,'s'],1:[4,'t'],2:[5,'s'],3:[5,'t'],4:[6,'t'],5:[7,'t'],6:[8,'t'],7:[9,'t'],8:[10,'t']};
+const RR={20:[6,'s'],19:[6,'t'],18:[7,'s'],17:[7,'t'],16:[8,'s'],15:[8,'t'],14:[9,'s'],13:[9,'t'],12:[10,'s'],11:[10,'t']};
+for(const z of[1,7]){
+  for(let x=2;x<=8;x++)for(let y=4;y<RL[x][0];y++)set(x,y,z,'sp');
+  for(let x=11;x<=18;x++)for(let y=6;y<RR[x][0];y++)set(x,y,z,'sp');
+}
+for(let z=-1;z<=8;z++){
+  const e=(z==-1||z==8);
+  const put=(x,[y,f],d)=>set(x,y,z,f=='s'?(e?'grl':'cbl'):(e?'grs':'cbs'),d);
+  for(let x=0;x<=8;x++)put(x,RL[x],'R');
+  set(9,11,z,e?'gr':'cb');set(10,11,z,e?'gr':'cb');
+  for(let x=11;x<=20;x++)put(x,RR[x],'L');
+}
+// 4 проёмы
+const pane=(x,y,z,d)=>set(x,y,z,'gp',d);
+set(5,1,1,'dr');set(6,1,1,'dr');set(5,2,1,'dr',2);set(6,2,1,'dr',2);
+pane(3,2,1,'h');
+for(let y=1;y<=4;y++)pane(12,y,1,'h');for(let y=2;y<=4;y++)pane(14,y,1,'h');pane(17,2,1,'h');pane(17,3,1,'h');
+pane(1,2,4,'v');for(let z=3;z<=5;z++){pane(19,2,z,'v');pane(19,3,z,'v')}
+pane(4,2,7,'h');pane(5,2,7,'h');for(let x=13;x<=15;x++){pane(x,2,7,'h');pane(x,3,7,'h')}
+// 5 труба
+for(let y=9;y<=11;y++)set(14,y,3,'sb');set(14,12,3,'ch');
+// 6 декор
+for(const x of[1,2,3,4,7,8])set(x,1,-1,'fn');
+for(let x=4;x<=7;x++)set(x,3,0,'td');
+for(let x=11;x<=18;x++)set(x,0,-1,'fn');
+for(let x=12;x<=16;x++)set(x,0,0,'bb');
+[[3,4,4],[13,5,8],[16,5,7]].forEach(([x,yl,yt])=>{set(x,yl,0,'ln');for(let y=yl+1;y<=yt;y++)set(x,y,0,'chn')});
+for(const z of[1,4])for(let y=0;y<=2;y++)set(22,y,z,'fn');
+for(let x=20;x<=22;x++){set(x,3,1,'ssl');set(x,3,4,'ssl')}
+set(22,3,2,'fn');set(22,3,3,'fn');
+
+// подсчёт
+const cnt={};
+for(const v of B.values()){if(v.t=='dr'&&v.d==2)continue;cnt[v.t]=(cnt[v.t]||0)+1}
+const c=t=>cnt[t]||0;
+const planks=c('sp')+Math.ceil(c('ssl')/6)*3+Math.ceil(c('dr')/3)*6+Math.ceil(c('fn')/3)*5+Math.ceil(c('td')/2)*6;
+const stone=c('sb')+c('ch')+c('sbs');
+const roofC=c('cbs')+c('cb')+Math.ceil(c('cbl')/2);
+const glass=Math.ceil(c('gp')/16)*6;
+const nug=c('ln')*8+c('chn')*2;
+const raw=[
+ ['Еловые брёвна',T.lg.c,c('lg')+Math.ceil(planks/4),`${planks} досок на стены, пол и декор + брёвна на углы`],
+ ['Гранит',T.gr.c,c('grs')+c('gr')+Math.ceil(c('grl')/2),'розовый камень, часто у поверхности'],
+ ['Булыжник',T.cb.c,roofC+stone,`${roofC} на крышу (в камнерезе 1:1 в ступени) + ${stone} переплавить в камень для каменных кирпичей`],
+ ['Песок','#e3d39a',glass,`${glass} стекла → ${Math.ceil(c('gp')/16)*16} панелей`],
+ ['Железные слитки','#d8d8d8',c('chn')+Math.ceil(nug/9),'на фонари и цепи'],
+ ['Уголь','#2b2b2b',Math.ceil((stone+glass)/8)+c('ln'),'печка и факелы для фонарей'],
+ ['Сладкие ягоды',T.bb.c,c('bb'),'растут в тайге']
+];
+const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+const $=id=>document.getElementById(id);
+const stacks=n=>n<64?'':Math.floor(n/64)+' ст.'+(n%64?' + '+n%64:'');
+let S={chk:{},L:0,rot:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('mc-taiga')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mc-taiga',JSON.stringify(S))}catch(e){}};
+
+const st=Object.values(cnt).reduce((a,b)=>a+Math.ceil(b/64),0);
+$('tot').textContent=total;
+$('stk').textContent=`${st} стаков`;
+$('sub').textContent=`По мотивам KoalaBuilds · ${total} блоков · 14 слоёв`;
+
+// блок в клетке
+const ED='stroke="rgba(0,0,0,.28)" stroke-width="1"';
+function arrow(x,y,s,d){const a=x+s/2,b=y+s/2,r=s*.28;const p={E:[[a+r,b],[a-r,b-r],[a-r,b+r]],W:[[a-r,b],[a+r,b-r],[a+r,b+r]],N:[[a,b-r],[a-r,b+r],[a+r,b+r]],S:[[a,b+r],[a-r,b-r],[a+r,b-r]]}[d];return `<polygon points="${p.map(v=>v.join(',')).join(' ')}" fill="rgba(255,255,255,.65)"/>`}
+function topv(t,d,x,y,s){
+  const f=T[t].c,K=T[t].s||'full',q=s/2;
+  const sq=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${f}" ${ED}/>`;
+  if(K=='full')return sq+`<rect x="${x+1}" y="${y+1}" width="${s-2}" height="${Math.max(1,s*.12)}" fill="rgba(255,255,255,.2)"/>`;
+  if(K=='stair')return sq+arrow(x,y,s,d);
+  if(K=='slabB')return sq+`<rect x="${x+s*.2}" y="${y+s*.45}" width="${s*.6}" height="${s*.12}" fill="rgba(255,255,255,.7)"/>`;
+  if(K=='slabT')return sq+`<rect x="${x+s*.2}" y="${y+s*.2}" width="${s*.6}" height="${s*.12}" fill="rgba(255,255,255,.7)"/>`;
+  if(K=='pane')return d=='v'?`<rect x="${x+s*.38}" y="${y}" width="${s*.24}" height="${s}" fill="${f}" ${ED}/>`:`<rect x="${x}" y="${y+s*.38}" width="${s}" height="${s*.24}" fill="${f}" ${ED}/>`;
+  if(K=='door')return sq+`<rect x="${x+s*.2}" y="${y+s*.2}" width="${s*.6}" height="${s*.6}" fill="rgba(0,0,0,.25)"/>`;
+  if(K=='fence')return `<rect x="${x+s*.3}" y="${y+s*.3}" width="${s*.4}" height="${s*.4}" fill="${f}" ${ED}/>`;
+  if(K=='trap')return `<rect x="${x+1}" y="${y+1}" width="${s-2}" height="${s-2}" fill="${f}" ${ED}/><rect x="${x+s*.2}" y="${y+s*.46}" width="${s*.6}" height="${s*.08}" fill="rgba(0,0,0,.3)"/>`;
+  if(K=='bush')return `<circle cx="${x+q}" cy="${y+q}" r="${s*.42}" fill="${f}"/><circle cx="${x+s*.35}" cy="${y+s*.4}" r="${s*.08}" fill="#d22"/><circle cx="${x+s*.62}" cy="${y+s*.6}" r="${s*.08}" fill="#d22"/>`;
+  if(K=='lantern')return `<rect x="${x+s*.25}" y="${y+s*.2}" width="${s*.5}" height="${s*.6}" fill="${f}" stroke="#333"/>`;
+  if(K=='chain')return `<circle cx="${x+q}" cy="${y+q}" r="${s*.13}" fill="${f}"/>`;
+  return '';
+}
+function side(t,d,x,y,s){
+  const f=T[t].c,K=T[t].s||'full',q=s/2;
+  const sq=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${f}" ${ED}/>`;
+  if(K=='full'||K=='door')return sq+(K=='door'?`<rect x="${x+s*.2}" y="${y+s*.2}" width="${s*.6}" height="${s*.6}" fill="rgba(0,0,0,.22)"/>`:'');
+  if(K=='stair'){if(d=='L'||d=='R'){const p=d=='L'?[[x,y],[x+q,y],[x+q,y+q],[x+s,y+q],[x+s,y+s],[x,y+s]]:[[x,y+q],[x+q,y+q],[x+q,y],[x+s,y],[x+s,y+s],[x,y+s]];return `<polygon points="${p.map(v=>v.join(',')).join(' ')}" fill="${f}" ${ED}/>`}return `<rect x="${x}" y="${y+q}" width="${s}" height="${q}" fill="${f}" ${ED}/>`}
+  if(K=='slabB')return `<rect x="${x}" y="${y+q}" width="${s}" height="${q}" fill="${f}" ${ED}/>`;
+  if(K=='slabT')return `<rect x="${x}" y="${y}" width="${s}" height="${q}" fill="${f}" ${ED}/>`;
+  if(K=='pane')return sq+`<rect x="${x+s*.15}" y="${y+s*.15}" width="${s*.2}" height="${s*.3}" fill="#fff" opacity=".6"/>`;
+  if(K=='fence')return `<rect x="${x+s*.38}" y="${y}" width="${s*.24}" height="${s}" fill="${f}"/><rect x="${x}" y="${y+s*.25}" width="${s}" height="${s*.12}" fill="${f}"/><rect x="${x}" y="${y+s*.6}" width="${s}" height="${s*.12}" fill="${f}"/>`;
+  if(K=='trap')return `<rect x="${x}" y="${y}" width="${s}" height="${s*.2}" fill="${f}" ${ED}/>`;
+  if(K=='bush')return topv(t,d,x,y,s);
+  if(K=='lantern')return topv(t,d,x,y,s);
+  if(K=='chain')return `<rect x="${x+s*.44}" y="${y}" width="${s*.12}" height="${s}" fill="${f}"/>`;
+  return '';
+}
+
+// вид спереди
+function drawFront(){
+  const sv=$('front'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const s=Math.floor(Math.min(W/(X1-X0+3),H/(Y1+3)));
+  const ox=Math.round((W-(X1-X0+1)*s)/2),gy=H-s*1.4;
+  let o=`<rect x="0" y="${gy}" width="${W}" height="${s*.4}" fill="#5a8f3a"/><rect x="0" y="${gy+s*.4}" width="${W}" height="${H}" fill="#7a4a2b"/>`;
+  for(let y=0;y<=Y1;y++)for(let x=X0;x<=X1;x++){
+    const st=[];
+    for(let z=Z0;z<=Z1;z++){const v=B.get(k(x,y,z));if(v){st.push(v);const K=T[v.t].s||'full';if(K=='full'||K=='pane'||K=='door')break}}
+    for(let i=st.length-1;i>=0;i--)o+=side(st[i].t,st[i].d,ox+(x-X0)*s,gy-(y+1)*s,s);
+  }
+  sv.innerHTML=o;
+}
+
+// слои
+const NAMES=['Фундамент, пол и крыльцо','Стены, дверь, забор','Стены и окна','Верх левой стены, люки','Левый скат начинается','Верх правой стены, фонари','Правый скат начинается','Крыша и фронтоны','Крыша и фронтоны','Крыша и труба','Верх скатов и колонна','Конёк','Верх трубы','Проверка: всё на месте'];
+const isRot=()=>S.rot===null?innerWidth<innerHeight:S.rot;
+function drawGrid(){
+  const sv=$('grid'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const L=S.L,R=isRot();
+  const nx=X1-X0+1,nz=Z1-Z0+1,cols=R?nz:nx,rows=R?nx:nz;
+  const s=Math.floor(Math.min((W-8)/cols,(H-8)/rows));
+  const ox=Math.round((W-cols*s)/2),oy=Math.round((H-rows*s)/2);
+  const P=(x,z)=>R?[ox+(z-Z0)*s,oy+(x-X0)*s]:[ox+(x-X0)*s,oy+(Z1-z)*s];
+  const dir=(v)=>{const K=T[v.t].s;if(K=='stair')return R?{R:'S',L:'N',B:'E'}[v.d]:{R:'E',L:'W',B:'N'}[v.d];if(K=='pane')return R?(v.d=='h'?'v':'h'):v.d;return v.d};
+  let o='';
+  for(let x=X0;x<=X1;x++)for(let z=Z0;z<=Z1;z++){const[a,b]=P(x,z);o+=`<rect x="${a}" y="${b}" width="${s}" height="${s}" fill="none" stroke="var(--line)"/>`}
+  if(L>0){o+='<g opacity=".18">';for(let x=X0;x<=X1;x++)for(let z=Z0;z<=Z1;z++){const v=B.get(k(x,L-1,z));if(v){const[a,b]=P(x,z);o+=topv(v.t,dir(v),a,b,s)}}o+='</g>'}
+  const here={};
+  for(let x=X0;x<=X1;x++)for(let z=Z0;z<=Z1;z++){const v=B.get(k(x,L,z));if(v){const[a,b]=P(x,z);o+=topv(v.t,dir(v),a,b,s);if(!(v.t=='dr'&&v.d==2))here[v.t]=(here[v.t]||0)+1}}
+  o+=R?`<path d="M${ox-4} ${oy}v${rows*s}" stroke="var(--gold)" stroke-width="4"/>`:`<path d="M${ox} ${oy+rows*s+4}h${cols*s}" stroke="var(--gold)" stroke-width="4"/>`;
+  sv.innerHTML=o;
+  const n=Object.values(here).reduce((a,b)=>a+b,0);
+  $('lname').textContent=`Слой ${L+1} / ${Y1+1}`;
+  $('lsub').textContent=`${NAMES[L]||''} · ${n} шт.`;
+  $('rng').value=L;
+  $('hint').textContent=(R?'Перед дома слева (жёлтая линия), левый угол дома сверху.':'Перед дома снизу (жёлтая линия).')+' Бледное — слой ниже. Стрелка на ступени смотрит туда, где ступень выше. Листай свайпом.';
+  $('leg').innerHTML=Object.keys(here).sort((a,b)=>here[b]-here[a]).map(t=>`<li><svg viewBox="0 0 28 28">${topv(t,T[t].s=='stair'?'E':'h',2,2,24)}</svg><span>${T[t].n}</span><b>${here[t]}</b></li>`).join('');
+}
+const go=d=>{S.L=Math.max(0,Math.min(Y1,S.L+d));save();drawGrid()};
+$('prev').addEventListener('click',()=>go(-1));
+$('next').addEventListener('click',()=>go(1));
+$('rng').addEventListener('input',e=>{S.L=+e.target.value;save();drawGrid()});
+$('rot').addEventListener('click',()=>{S.rot=!isRot();save();drawGrid()});
+let tx=null,ty=0;
+$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);tx=null});
+document.addEventListener('keydown',e=>{if(location.hash!='#build'||e.target.type=='range')return;if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+
+// списки с галочками
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const row=(id,c,name,note,n)=>`<li><label><input type="checkbox" data-c="${id}"><span class="sw" style="background:${c}"></span><span>${esc(name)}${note?`<small>${esc(note)}</small>`:''}</span><span class="n"><b>${n}</b>${stacks(n)?`<small>${stacks(n)}</small>`:''}</span></label></li>`;
+$('raw').innerHTML=raw.map((r,i)=>row('r'+i,r[1],r[0],r[3],r[2])).join('');
+$('items').innerHTML=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map(t=>row('i'+t,T[t].c,T[t].n,'',cnt[t])).join('');
+const PLAN=[
+ ['Подготовка','Найди место в тайге или на берегу: ровная площадка 23 × 11 блоков'],
+ ['Подготовка','Скрафти верстак, каменные инструменты, печку и камнерез (3 камня + 1 железный слиток)'],
+ ['Ресурсы',`Нарубить ${raw[0][2]} еловых брёвен (около ${Math.ceil(raw[0][2]/64)} стаков)`],
+ ['Ресурсы',`Накопать ${raw[2][2]} булыжника и ${raw[1][2]} гранита`],
+ ['Ресурсы',`Переплавить ${raw[3][2]} песка в стекло и ${cnt.sb+cnt.ch+cnt.sbs} булыжника в камень`],
+ ['Ресурсы',`Добыть ${raw[4][2]} железных слитков на фонари и цепи, собрать ${cnt.bb} кустов ягод`],
+ ['Стройка','Слой 1: фундамент, пол, крыльцо со ступенями'],
+ ['Стройка','Слои 2–4: стены, углы из брёвен, колонна, проёмы под дверь и окна'],
+ ['Стройка','Слои 5–6: правая часть выше на 2 блока'],
+ ['Стройка','Слои 5–12: крыша, фронтоны и конёк, край крыши гранитом'],
+ ['Стройка','Труба, окна, двойная дверь'],
+ ['Декор','Люки над дверью, фонари на цепях, клумба с забором, навес справа'],
+ ['Дальше','Поставить кровать, сундуки, верстак и печку внутри'],
+ ['Дальше','Посадить пшеницу у воды и завести животных'],
+ ['Дальше','Сделать железные инструменты и щит, потом копать за алмазами около Y −58']
+];
+$('todo').innerHTML=PLAN.map((p,i)=>`<li><label><input type="checkbox" data-c="p${i}"><span><b>${p[0]}.</b> ${esc(p[1])}</span></label></li>`).join('');
+function marks(){
+  document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!S.chk[e.dataset.c]);
+  const pr=(sel,bar)=>{const a=[...document.querySelectorAll(sel)];$(bar).style.width=(a.length?a.filter(e=>e.checked).length/a.length*100:0)+'%'};
+  pr('#raw input','p-raw');pr('#items input','p-items');pr('#todo input','p-plan');
+}
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){S.chk[c]=e.target.checked;save();marks()}});
+$('reset').addEventListener('click',()=>{S.chk={};save();marks()});
+marks();
+
+// вкладки
+function route(){
+  const h=(location.hash||'#house').slice(1),id=['house','build','blocks','plan'].includes(h)?h:'house';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  requestAnimationFrame(()=>{drawFront();drawGrid()});
+}
+addEventListener('hashchange',route);
+const ro1=new ResizeObserver(drawFront);ro1.observe($('front'));
+const ro2=new ResizeObserver(drawGrid);ro2.observe($('grid'));
+route();
+}
+</script>
+</body>
+</html>
