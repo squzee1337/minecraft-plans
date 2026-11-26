@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2f5a3a">
+<meta name="robots" content="noindex,nofollow">
 <title>Таёжный домик</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -32,6 +33,9 @@ main{max-width:900px;margin:auto;padding:16px}
 h2{font-size:24px;line-height:1.1;margin:0 0 10px}
 .fig{position:relative}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.photo{margin:0;border-radius:8px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:auto;max-height:70svh;object-fit:cover}
+.photo figcaption{padding:8px 12px;font-size:13px;color:var(--mut)}
 .house{aspect-ratio:23/17;border-radius:8px;overflow:hidden;background:linear-gradient(light-dark(#cfe6f5,#16263a),light-dark(#eef6fb,#1b2f3d))}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
 .big{font:700 clamp(38px,9vw,56px)/1 "Pixelify Sans",sans-serif;color:var(--gold)}
@@ -83,6 +87,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <header><div class="in"><h1>Таёжный домик</h1><p id="sub"></p></div></header>
 <main>
   <section class="tab" id="house">
+    <figure class="photo"><img src="house.jpg" alt="Таёжный домик, оригинальная постройка" width="1080" height="1080"><figcaption>Оригинал: постройка KoalaBuilds</figcaption></figure>
+    <h2 style="margin:4px 0 -6px">По блокам</h2>
     <div class="fig house"><svg id="front" role="img" aria-label="Дом спереди"></svg></div>
     <div class="card nums">
       <div><div class="big" id="tot"></div><span>блоков и предметов</span></div>
