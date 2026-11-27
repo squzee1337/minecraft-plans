@@ -115,17 +115,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ent{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .ent.gold{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
 .ent.death{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
-.stack{--px:16px;position:relative;display:block;width:100%;border:0;background:none;padding:16px var(--px) 20px;cursor:zoom-in;font:inherit;color:inherit}
-.stack img{position:relative;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:6px solid #fbf8f1;border-bottom-width:14px;background:#cfc8b8;box-shadow:0 3px 10px rgba(0,0,0,.28);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .25s}
-.stack img+img{position:absolute;left:var(--px);top:16px;width:calc(100% - 2*var(--px))}
-.stack:hover img:first-child{transform:rotate(0deg) scale(1.01)}
-.stack .badge{position:absolute;right:calc(var(--px) - 6px);bottom:8px;z-index:30;background:var(--band);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.stack{--px:18px;position:relative;padding:16px var(--px) 22px}
+.deck{position:relative;aspect-ratio:16/10;cursor:zoom-in;outline-offset:6px}
+.pc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:7px solid #fbf8f1;border-bottom-width:18px;background:#d9d2c2;box-shadow:0 4px 12px rgba(0,0,0,.28);transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .3s,box-shadow .3s;will-change:transform}
+.pc.top{box-shadow:0 8px 20px rgba(0,0,0,.32)}
+.pc.fly{transform:translate(118%,-6%) rotate(18deg)!important;transition:transform .28s cubic-bezier(.5,0,.75,.2)}
+.stack.dealt .pc{animation:deal .6s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:var(--d,0ms)}
+@keyframes deal{from{opacity:0;transform:translate(0,-36px) rotate(calc(var(--r,0deg) * -2.5)) scale(1.08)}}
+.deck:hover .pc.top{transform:translate(0,-3px) rotate(calc(var(--r,0deg) * .3)) scale(1.01)}
+.dnav{position:absolute;top:50%;z-index:40;width:44px;height:44px;margin-top:-28px;border-radius:22px;border:0;background:rgba(251,248,241,.92);color:#2b2b2b;font:700 24px/1 Rubik,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.dnav:active{transform:scale(.9)}
+.dp{left:calc(var(--px) - 14px)}
+.dn{right:calc(var(--px) - 14px)}
+.stack .badge{position:absolute;right:calc(var(--px) - 6px);bottom:8px;z-index:40;background:var(--band);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ent.sz-l .ebody h3{font-size:24px}
-.ent.sz-m .stack{--px:10%}
+.ent.sz-m .stack{--px:9%}
 .ent.sz-s.img{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center}
-.ent.sz-s .stack{--px:10px;padding:12px var(--px) 16px}
-.ent.sz-s .stack img{border-width:4px;border-bottom-width:9px}
-.ent.sz-s .stack img+img{top:12px}
+.ent.sz-s .stack{--px:14px;padding:12px var(--px) 18px}
+.ent.sz-s .pc{border-width:4px;border-bottom-width:10px}
+.ent.sz-s .dnav{width:34px;height:34px;font-size:19px;margin-top:-22px}
 .ent.sz-s .stack .badge{font-size:12px;padding:2px 7px;bottom:4px}
 .ent.sz-s .ebody{padding:10px 12px 10px 4px}
 .ent.sz-s .ebody h3{font-size:17px}
@@ -142,7 +150,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .how{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
 .lb.on{display:flex}
-.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb img{max-width:calc(100% - 24px);max-height:calc(100% - 140px);object-fit:contain;border:8px solid #fbf8f1;border-bottom-width:26px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#fbf8f1}
+.lb img.a-in{animation:lbin .4s cubic-bezier(.2,.9,.25,1.15)}
+.lb img.a-r{animation:lbr .35s cubic-bezier(.2,.9,.25,1.1)}
+.lb img.a-l{animation:lbl .35s cubic-bezier(.2,.9,.25,1.1)}
+@keyframes lbin{from{opacity:0;transform:scale(.85) rotate(-4deg)}}
+@keyframes lbr{from{opacity:0;transform:translateX(70px) rotate(6deg)}}
+@keyframes lbl{from{opacity:0;transform:translateX(-70px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.pc,.pc.fly{transition:none}.stack.dealt .pc,.lb img{animation:none!important}}
 .lb button{position:absolute;width:52px;height:52px;border-radius:26px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 26px Rubik,sans-serif;cursor:pointer}
 #lbx{top:calc(10px + env(safe-area-inset-top,0px));right:10px}
 #lbp{left:10px;top:50%;margin-top:-26px}
@@ -721,19 +736,46 @@ function renderDiary(){
     if(e.day!==last){o+=`<div class="dayh">День ${esc(e.day)}${e.date?`<small>${esc(e.date)}</small>`:''}</div>`;last=e.day}
     const imgs=e.images||[],sz=e.size||'m';
     o+=`<article class="ent sz-${sz} ${imgs.length?'img':''} ${e.type=='milestone'?'gold':e.type=='death'?'death':''}">`;
-    if(imgs.length){let h=0;for(const ch of (e.title||'')+e.day)h=(h*31+ch.charCodeAt(0))%997;
-      const R=j=>{const v=((h*(j+3)*7919)%13)-6;return j==0?(v/4).toFixed(1):(v>=0?v+3:v-3).toFixed(1)};
-      o+=`<button type="button" class="stack" data-gal="${i}" aria-label="Открыть фото: ${imgs.length}">${imgs.slice(0,4).map((src,j)=>`<img src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy" style="z-index:${10-j};--r:${R(j)}deg;--x:${j?((h>>j)%9-4):0}px;--y:${j?((h>>(j+2))%7-3):0}px">`).join('')}${imgs.length>1?`<span class="badge">${imgs.length} фото</span>`:''}</button>`}
+    if(imgs.length)o+=`<div class="stack" data-deck="${i}"><div class="deck" data-gal="${i}" role="button" tabindex="0" aria-label="Открыть фото: ${esc(e.title||'')}">${imgs.map((src,j)=>`<img class="pc" data-j="${j}" src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy">`).join('')}</div>${imgs.length>1?`<button type="button" class="dnav dp" data-dn="-1" aria-label="Предыдущее фото">‹</button><button type="button" class="dnav dn" data-dn="1" aria-label="Следующее фото">›</button><span class="badge"><b>1</b> / ${imgs.length}</span>`:''}</div>`;
     o+=`<div class="ebody">${e.type=='milestone'?'<span class="etag">Достижение</span>':e.type=='death'?'<span class="etag">Конец мира</span>':e.tag?`<span class="etag">${esc(e.tag)}</span>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></article>`;
   }
   $('feed').innerHTML=o+'</div>';
+  document.querySelectorAll('[data-deck]').forEach(el=>{layDeck(el,+el.dataset.deck);deckIO&&deckIO.observe(el)});
 }
 document.addEventListener('click',e=>{const o=e.target.closest('[data-ord]');if(o){S.ord=o.dataset.ord;save();renderDiary();return}});
+const DK={};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hsh(t){let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%9973;return h}
+function layDeck(el,i){
+  const e=ENT[i];if(!e)return;const key=(e.title||'')+e.day;const ord=DK[key]||(DK[key]=e.images.map((_,j)=>j));const h=hsh(key);
+  ord.forEach((j,slot)=>{const c=el.querySelector(`.pc[data-j="${j}"]`);if(!c)return;
+    const v=((h*(slot+3)*31)%11)-5;
+    c.style.zIndex=20-slot;c.style.setProperty('--r',(slot==0?v/5:(v>=0?v+3:v-3))+'deg');
+    c.style.setProperty('--x',(slot?((h>>slot)%11-5):0)+'px');c.style.setProperty('--y',(slot?((h>>(slot+1))%7-2):0)+'px');
+    c.style.setProperty('--d',(Math.min(slot,3)*90)+'ms');
+    c.style.opacity=slot<4?1:0;c.classList.toggle('top',slot==0)});
+  const b=el.querySelector('.badge b');if(b)b.textContent=ord[0]+1;
+}
+function deckGo(el,d){
+  if(el.dataset.busy)return;const i=+el.dataset.deck,e=ENT[i],key=(e.title||'')+e.day,ord=DK[key];if(!ord||ord.length<2)return;
+  el.dataset.busy=1;const done=()=>{delete el.dataset.busy};
+  if(RM){if(d>0)ord.push(ord.shift());else ord.unshift(ord.pop());layDeck(el,i);done();return}
+  if(d>0){const top=el.querySelector(`.pc[data-j="${ord[0]}"]`);top.classList.add('fly');
+    setTimeout(()=>{ord.push(ord.shift());top.classList.remove('fly');layDeck(el,i);setTimeout(done,200)},270)}
+  else{const j=ord.pop();ord.unshift(j);const c=el.querySelector(`.pc[data-j="${j}"]`);
+    c.style.transition='none';c.style.zIndex=30;c.style.opacity=1;c.style.transform='translate(-118%,-6%) rotate(-18deg)';void c.offsetWidth;
+    c.style.transition='';c.style.transform='';layDeck(el,i);setTimeout(done,420)}
+}
+const deckIO='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('dealt');deckIO.unobserve(en.target)}},{threshold:.25}):null;
+document.addEventListener('click',e=>{const n=e.target.closest('[data-dn]');if(n){e.stopPropagation();deckGo(n.closest('[data-deck]'),+n.dataset.dn)}});
 let G=[],gi=0,gt='';
-function lbShow(){$('lbimg').src=G[gi];$('lbimg').alt=gt;$('lbc').innerHTML=`<b>${esc(gt)}</b>${G.length>1?`${gi+1} из ${G.length}`:''}`;$('lbp').hidden=$('lbn').hidden=G.length<2}
-const lbGo=d=>{if(G.length<2)return;gi=(gi+d+G.length)%G.length;lbShow()};
+function lbShow(a){const im=$('lbimg');im.src=G[gi];im.alt=gt;$('lbc').innerHTML=`<b>${esc(gt)}</b>${G.length>1?`${gi+1} из ${G.length}`:''}`;$('lbp').hidden=$('lbn').hidden=G.length<2;
+  im.classList.remove('a-in','a-r','a-l');void im.offsetWidth;if(a)im.classList.add(a)}
+const lbGo=d=>{if(G.length<2)return;gi=(gi+d+G.length)%G.length;lbShow(d>0?'a-r':'a-l')};
 const lbClose=()=>{$('lb').classList.remove('on');$('lbimg').removeAttribute('src')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b){const en=ENT[+b.dataset.gal];G=en.images||[];gi=0;gt=en.title||'';lbShow();$('lb').classList.add('on')}});
+function lbOpen(i){const en=ENT[i];G=en.images||[];const ord=DK[(en.title||'')+en.day];gi=ord?ord[0]:0;gt=en.title||'';$('lb').classList.add('on');lbShow('a-in')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b)lbOpen(+b.dataset.gal)});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-gal]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();lbOpen(+b.dataset.gal)}});
 $('lbp').addEventListener('click',e=>{e.stopPropagation();lbGo(-1)});
 $('lbn').addEventListener('click',e=>{e.stopPropagation();lbGo(1)});
 $('lbx').addEventListener('click',e=>{e.stopPropagation();lbClose()});
@@ -741,6 +783,8 @@ $('lbimg').addEventListener('click',e=>{e.stopPropagation();if(G.length>1)lbGo(1
 $('lb').addEventListener('click',lbClose);
 let lx=null;$('lb').addEventListener('touchstart',e=>{lx=e.touches[0].clientX},{passive:true});
 $('lb').addEventListener('touchend',e=>{if(lx===null)return;const dx=e.changedTouches[0].clientX-lx;if(Math.abs(dx)>50){e.preventDefault();lbGo(dx<0?1:-1)}lx=null});
+let sx=null,sd=null;document.addEventListener('touchstart',e=>{const d=e.target.closest&&e.target.closest('[data-deck]');sd=d;if(d){sx=e.touches[0].clientX}},{passive:true});
+document.addEventListener('touchend',e=>{if(!sd||sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){e.preventDefault();deckGo(sd,dx<0?1:-1)}sx=null;sd=null});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key=='Escape')lbClose();if(e.key=='ArrowRight')lbGo(1);if(e.key=='ArrowLeft')lbGo(-1)});
 renderDiary();
 
