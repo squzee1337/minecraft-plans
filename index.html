@@ -144,6 +144,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .dp{left:calc(var(--px) - 14px)}
 .dn{right:calc(var(--px) - 14px)}
 .stack .badge{position:absolute;right:calc(var(--px) - 6px);bottom:8px;z-index:40;background:var(--band);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.scatter{position:relative;margin:16px 16px 26px;aspect-ratio:var(--ar,1/1)}
+.sp{position:absolute;left:var(--l);top:var(--t);width:46%;padding:0;border:5px solid #fbf8f1;border-bottom-width:13px;background:#fbf8f1;box-shadow:0 3px 10px rgba(0,0,0,.28);transform:rotate(var(--r));transition:transform .25s cubic-bezier(.2,.9,.25,1.2),box-shadow .25s;cursor:zoom-in}
+.sp img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.sp:hover,.sp:focus-visible{transform:rotate(calc(var(--r) * .25)) translateY(-8px) scale(1.08);z-index:50!important;box-shadow:0 12px 26px rgba(0,0,0,.38)}
+.scatter.dealt .sp{animation:deal .6s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:var(--d,0ms)}
+.scatter .badge{position:absolute;right:-6px;bottom:-14px;z-index:60;background:var(--band);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ent.sz-l .ebody h3{font-size:24px}
 .ent.sz-m .stack{--px:9%}
 .ent.sz-s.img{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center}
@@ -867,11 +873,17 @@ function renderDiary(){
     if(e.day!==last){o+=`<div class="dayh">День ${esc(e.day)}${e.date?`<small>${esc(e.date)}</small>`:''}</div>`;last=e.day}
     const imgs=e.images||[],sz=e.size||'m';
     o+=`<article class="ent sz-${sz} ${imgs.length?'img':''} ${e.type=='milestone'?'gold':e.type=='death'?'death':''}">`;
-    if(imgs.length)o+=`<div class="stack" data-deck="${i}"><div class="deck" data-gal="${i}" role="button" tabindex="0" aria-label="Открыть фото: ${esc(e.title||'')}">${imgs.map((src,j)=>`<img class="pc" data-j="${j}" src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy">`).join('')}</div>${imgs.length>1?`<button type="button" class="dnav dp" data-dn="-1" aria-label="Предыдущее фото">‹</button><button type="button" class="dnav dn" data-dn="1" aria-label="Следующее фото">›</button><span class="badge"><b>1</b> / ${imgs.length}</span>`:''}</div>`;
+    if(imgs.length&&e.layout=='scatter'){const n=imgs.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),h=hsh((e.title||'')+e.day);
+      const ph=0.46*0.625+0.06,ar=1/((rows-1)*ph*0.82+ph);
+      o+=`<div class="scatter" data-sc="${i}" style="--ar:${ar.toFixed(3)}">${imgs.map((src,j)=>{const c=j%cols,r=Math.floor(j/cols),jx=((h*(j+5)*13)%9)-4,jy=((h*(j+7)*17)%7)-3,rot=((h*(j+3)*29)%17)-8;
+        const l=(cols>1?c*54/(cols-1):27)+jx*.6,t=rows>1?(r/(rows-1))*(100-ph*ar*100)+jy*.6:5;
+        return `<button type="button" class="sp" data-gal="${i}" data-j="${j}" aria-label="Открыть фото ${j+1}" style="--l:${l.toFixed(1)}%;--t:${t.toFixed(1)}%;--r:${rot}deg;--d:${j*60}ms;z-index:${10+((h+j*7)%9)}"><img src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy"></button>`}).join('')}<span class="badge">${n} фото</span></div>`}
+    else if(imgs.length)o+=`<div class="stack" data-deck="${i}"><div class="deck" data-gal="${i}" role="button" tabindex="0" aria-label="Открыть фото: ${esc(e.title||'')}">${imgs.map((src,j)=>`<img class="pc" data-j="${j}" src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy">`).join('')}</div>${imgs.length>1?`<button type="button" class="dnav dp" data-dn="-1" aria-label="Предыдущее фото">‹</button><button type="button" class="dnav dn" data-dn="1" aria-label="Следующее фото">›</button><span class="badge"><b>1</b> / ${imgs.length}</span>`:''}</div>`;
     o+=`<div class="ebody">${e.type=='milestone'?'<span class="etag">Достижение</span>':e.type=='death'?'<span class="etag">Конец мира</span>':e.tag?`<span class="etag">${esc(e.tag)}</span>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></article>`;
   }
   $('feed').innerHTML=o+'</div>';
   document.querySelectorAll('[data-deck]').forEach(el=>{layDeck(el,+el.dataset.deck);deckIO&&deckIO.observe(el)});
+  document.querySelectorAll('[data-sc]').forEach(el=>{deckIO&&deckIO.observe(el)});
 }
 document.addEventListener('click',e=>{const o=e.target.closest('[data-ord]');if(o){S.ord=o.dataset.ord;save();renderDiary();return}});
 const DK={};
@@ -904,8 +916,8 @@ function lbShow(a){const im=$('lbimg');im.src=G[gi];im.alt=gt;$('lbc').innerHTML
   im.classList.remove('a-in','a-r','a-l');void im.offsetWidth;if(a)im.classList.add(a)}
 const lbGo=d=>{if(G.length<2)return;gi=(gi+d+G.length)%G.length;lbShow(d>0?'a-r':'a-l')};
 const lbClose=()=>{$('lb').classList.remove('on');$('lbimg').removeAttribute('src')};
-function lbOpen(i){const en=ENT[i];G=en.images||[];const ord=DK[(en.title||'')+en.day];gi=ord?ord[0]:0;gt=en.title||'';$('lb').classList.add('on');lbShow('a-in')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b)lbOpen(+b.dataset.gal)});
+function lbOpen(i,j){const en=ENT[i];G=en.images||[];const ord=DK[(en.title||'')+en.day];gi=j!=null?j:ord?ord[0]:0;gt=en.title||'';$('lb').classList.add('on');lbShow('a-in')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b)lbOpen(+b.dataset.gal,b.dataset.j!=null?+b.dataset.j:null)});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-gal]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();lbOpen(+b.dataset.gal)}});
 $('lbp').addEventListener('click',e=>{e.stopPropagation();lbGo(-1)});
 $('lbn').addEventListener('click',e=>{e.stopPropagation();lbGo(1)});
@@ -921,6 +933,7 @@ renderDiary();
 
 // вкладки
 function route(){
+  $('lb').classList.remove('on');
   let h=(location.hash||'#diary').slice(1);
   if(['view','layers','blocks'].includes(h)){S.bp=h;S.bd=1;history.replaceState(null,'','#builds');h='builds'}
   const id=['diary','builds','ach','goals'].includes(h)?h:'diary';

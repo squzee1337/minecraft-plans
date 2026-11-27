@@ -4,7 +4,7 @@
 // today — текущий день в мире (из сохранения), если он больше последней записи.
 window.DIARY={
   world:"Хардкор-выживание",
-  today:5,
+  today:9,
   entries:[
     {day:1,n:1,size:"l",date:"27 ноября",title:"Заспавнился во льдах",
      text:"Появился в биоме ледяных пиков: замёрзшее озеро, снег и ледяные шпили до горизонта. Первым делом нарубил пару брёвен.",
@@ -52,6 +52,36 @@ window.DIARY={
      images:["diary/d4-canyon-1.jpg","diary/d4-canyon-2.jpg"]},
     {day:4,n:5,size:"m",date:"27 ноября",tag:"Чуть не погиб",title:"Нашествие",
      text:"Ночью началось настоящее нашествие монстров — они нападали кучками. Пока я отбивался, сзади подкрался крипер. Хорошо, что услышал его и успел прыгнуть вперёд, прямо к монстрам, — так и спасся. Утром застраивал небольшие воронки от взрывов.",
-     images:["diary/d4-raid-1.jpg","diary/d4-raid-2.jpg","diary/d4-raid-3.jpg","diary/d4-raid-4.jpg","diary/d4-raid-5.jpg","diary/d4-raid-6.jpg"]}
+     images:["diary/d4-raid-1.jpg","diary/d4-raid-2.jpg","diary/d4-raid-3.jpg","diary/d4-raid-4.jpg","diary/d4-raid-5.jpg","diary/d4-raid-6.jpg"]},
+    {day:5,n:1,size:"m",layout:"scatter",date:"27 ноября",tag:"Стройка",title:"За ёлками на лодке",
+     text:"Решил начать добывать еловые брёвна для дома. Цельного леса рядом не было, приходилось искать одинокие ёлки, поэтому быстро перемещался на лодке по льду от дерева к дереву. Впервые увидел зайцев — довольно крупные и хаотично прыгали в разные стороны.",
+     images:["diary/d5-boat-1.jpg","diary/d5-boat-2.jpg","diary/d5-boat-3.jpg","diary/d5-boat-4.jpg","diary/d5-boat-5.jpg","diary/d5-boat-6.jpg","diary/d5-boat-7.jpg","diary/d5-boat-8.jpg","diary/d5-boat-9.jpg"]},
+    {day:5,n:2,size:"m",date:"27 ноября",tag:"Опасно",title:"Зомби у палатки",
+     text:"На мою палатку напали зомби!",
+     images:["diary/d5-zombies-1.jpg"]},
+
+    {day:6,n:1,size:"m",date:"27 ноября",tag:"Разведка",title:"Поход в каньон",
+     text:"Отправился в каньон, и он оказался очень удачным: меня сразу встретило много железных жил. На удивление монстров было немного, и я спокойно копал полезные руды.",
+     images:["diary/d6-canyon-1.jpg","diary/d6-canyon-2.jpg","diary/d6-canyon-3.jpg","diary/d6-canyon-4.jpg"]},
+    {day:6,n:2,size:"l",date:"27 ноября",type:"milestone",title:"Первый алмаз!!!",
+     text:"Я нашёл свой первый алмаз!",
+     images:["diary/d6-diamond-1.jpg"]},
+    {day:6,n:3,size:"s",date:"27 ноября",title:"Добыча из шахты",
+     text:"Итог похода: стак железа, 20 угля, 5 золота, 6 лазурита и, конечно же, 1 алмаз.",
+     images:["diary/d6-loot-1.jpg"]},
+
+    {day:8,n:1,size:"m",date:"27 ноября",tag:"Пополнение",title:"Мама в игре",
+     text:"К моему выживанию присоединилась мама. Она будет помогать мне, и время от времени будем выживать вместе.",
+     images:["diary/d8-mom-1.jpg","diary/d8-mom-2.jpg"]},
+
+    {day:9,n:1,size:"s",date:"27 ноября",title:"Белый медведь",
+     text:"Продолжил исследовать зимний биом и наткнулся на белого медведя. Он недовольно рычал на меня.",
+     images:["diary/d9-bear-1.jpg","diary/d9-bear-2.jpg","diary/d9-bear-3.jpg","diary/d9-bear-4.jpg","diary/d9-bear-5.jpg"]},
+    {day:9,n:2,size:"l",date:"27 ноября",type:"milestone",title:"Железная броня!",
+     text:"Наконец-то у меня полный комплект железной брони!",
+     images:["diary/d9-armor-1.jpg"]},
+    {day:9,n:3,size:"s",date:"27 ноября",tag:"Стройка",title:"Булыжник для дома",
+     text:"Добываю булыжник для постройки дома.",
+     images:["diary/d9-cobble-1.jpg"]}
   ]
 };
