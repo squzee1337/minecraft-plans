@@ -180,7 +180,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #lbn{right:10px;top:50%;margin-top:-26px}
 .lb .lbc{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font:500 15px Rubik,sans-serif;padding:0 16px}
 .lb .lbc b{font:700 18px "Pixelify Sans",sans-serif;display:block}
-nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs a{font-size:12px}
 .ghero{background:var(--band);color:#fff;border-radius:8px;padding:18px 16px 22px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 22px;align-items:end;position:relative;overflow:hidden}
 .ghero .k{font:700 clamp(36px,10vw,56px)/1 "Pixelify Sans",sans-serif;color:#f2d36b}
 .ghero .l{font-size:14px;opacity:.85}
@@ -205,6 +206,25 @@ nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .goal.done b{text-decoration:line-through;color:var(--mut)}
 .goal .auto{font-size:12px;color:var(--acc);font-weight:500}
 @media(max-width:420px){.ghero{grid-template-columns:auto auto}.rank{grid-column:1/-1}}
+.goalc{display:grid;gap:10px}
+.goalc.done{border-color:var(--acc)}
+.gh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.gnum{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:var(--band);color:#fff;font:700 22px "Pixelify Sans",sans-serif}
+.goalc.done .gnum{background:var(--gold)}
+.gh h3{margin:0}
+.gh .prog{margin:6px 0 2px}
+.gh small{color:var(--mut);font-size:13px}
+.steps2{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps2 label{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;cursor:pointer}
+.steps2 .sn{font:700 14px "Pixelify Sans",sans-serif;color:var(--mut)}
+.steps2 input:checked~.st{text-decoration:line-through;color:var(--mut)}
+.steps2 .hint{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px;text-decoration:none}
+.gthumb{border:0;padding:0;background:none;cursor:pointer;border-radius:6px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.2);transform:rotate(2deg)}
+.gthumb img{display:block;width:72px;height:72px;object-fit:cover}
+.gbig{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden}
+.gbig img{display:block;width:100%;max-height:340px;object-fit:cover}
+.single{display:flex;gap:12px;align-items:center;cursor:pointer;padding:4px 2px}
+.saved{font-size:11px;font-weight:500;color:var(--acc);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
 @media(min-width:760px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
@@ -276,16 +296,26 @@ nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
     </div>
   </section>
 
-  <section class="tab" id="goals">
+  <section class="tab" id="ach">
     <div class="ghero">
       <div><div class="k" id="gscore">0</div><div class="l">очков</div></div>
-      <div><div class="k" id="gdone">0</div><div class="l" id="gof">из 0 целей</div></div>
+      <div><div class="k" id="gdone">0</div><div class="l" id="gof">из 0 достижений</div></div>
       <div class="rank"><b id="grank"></b><div class="rbar"><i id="gbar"></i></div><span id="gnext"></span></div>
       <div class="soil"></div>
     </div>
-    <div class="seg" role="group" aria-label="Фильтр целей"><button type="button" data-gf="all">Все</button><button type="button" data-gf="open">Не выполнены</button></div>
+    <div class="seg" role="group" aria-label="Фильтр достижений"><button type="button" data-gf="all">Все</button><button type="button" data-gf="open">Не выполнены</button></div>
     <div id="glist" style="display:grid;gap:16px"></div>
-    <p class="mut">Цели «Прожить N дней» отмечаются сами по номеру дня из дневника. Остальные отмечай галочкой, когда получится.</p>
+    <p class="mut">«Прожить N дней» отмечаются сами по номеру дня из дневника. Остальные отмечай галочкой. Значок «сохранено» — достижение записано в сайт и не пропадёт даже на другом телефоне.</p>
+  </section>
+
+  <section class="tab" id="goals">
+    <div class="dhero">
+      <h2>Мои цели</h2>
+      <div class="row"><div><div class="k" id="pdone">0</div><div class="l" id="pof">из 0 шагов</div></div><div><div class="k" id="pcur">1</div><div class="l">текущая цель</div></div></div>
+      <div class="soil"></div>
+    </div>
+    <div id="plist" style="display:grid;gap:16px"></div>
+    <p class="mut">Новые цели и шаги добавляет Claude — просто напиши, что хочешь сделать дальше.</p>
   </section>
 </main>
 <div class="lb" id="lb" role="dialog" aria-label="Фото"><img id="lbimg" alt=""><button type="button" id="lbp" aria-label="Предыдущее фото">‹</button><button type="button" id="lbn" aria-label="Следующее фото">›</button><button type="button" id="lbx" aria-label="Закрыть">×</button><div class="lbc" id="lbc"></div></div>
@@ -293,10 +323,12 @@ nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 <nav class="tabs" aria-label="Разделы">
   <a href="#diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>Дневник</a>
   <a href="#builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Постройки</a>
-  <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8 20h8M9 17h6v3H9z"/></svg>Цели</a>
+  <a href="#ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8 20h8M9 17h6v3H9z"/></svg>Достижения</a>
+  <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Цели</a>
 </nav>
 
 <script src="diary.js"></script>
+<script src="progress.js"></script>
 <script>
 {
 const T={
@@ -492,7 +524,9 @@ const IDEAS=[
  {id:'i11',cat:'farm',name:'Тростник под навесом',photo:'ideas/i11.jpg',credit:'Melthie',desc:'Длинная грядка тростника под деревянной перголой: столбы из брёвен на каменных основаниях, сверху балки, с них свисают фонари.',mat:['Тростник и вода','Брёвна (столбы), стена из каменного кирпича','Доски и полублоки (балки)','Фонари','Люки для дорожки']},
  {id:'i12',cat:'farm',name:'Ферма с трактором',photo:'ideas/i12.jpg',desc:'Грядка тростника под перголой и декоративный трактор: колёса из чернокамня, корпус из камня и люков. На сиденье можно посадить жителя.',mat:['Тростник и вода','Чернокамень и полированный чернокамень (колёса)','Камень, андезит, люки (корпус)','Брёвна и ступени (пергола)']},
  {id:'i18',cat:'farm',name:'Загон для панд',photo:'ideas/i18.jpg',desc:'Вольер с бамбуком: стенка из брёвен на бирюзовом основании, внутри вода, мостики из досок, бамбуковые заросли и камни.',mat:['Брёвна и доски','Бирюзовые блоки: призмарин или бирюзовая терракота','Бамбук и вода','Камень, мох, люки']},
+ {id:'i21',cat:'farm',name:'Курятник с загоном',photo:'ideas/i21.jpg',desc:'Курятник на сваях из брёвен с крышей из белого камня с мхом, к входу ведёт лесенка из ступеней. Вокруг загон из заборов с фонарями на столбах, внутри тропинки и грубая земля, снаружи цветы.',mat:['Дубовые брёвна, доски, ступени, люки','Белые блоки для крыши: кальцит или диорит, сверху мох','Дубовые заборы и калитка','Фонари на столбах','Тропинка, грубая земля, цветы']},
  {id:'i14',cat:'path',name:'Пшеничные поля у реки',photo:'ideas/i14.jpg',credit:'Mufflerz',desc:'Поля пшеницы вдоль реки: извилистые тропинки, фонарные столбы, тростник по берегу, причалы с лодками и деревянный мостик.',mat:['Пшеница и вода','Тропинки (лопатой по траве)','Еловые доски, заборы, полублоки (причалы и мост)','Фонари на столбах','Тростник, лодка']},
+ {id:'i20',cat:'path',name:'Тропинка к пещере',photo:'ideas/i20.jpg',credit:'@soujju.builds',desc:'Каменная тропинка, заросшая мхом: плиты из каменных кирпичей вперемешку с потрескавшимися и замшелыми, коврики мха, кусты азалии по краям, валуны из камня и фонари на низких столбиках.',mat:['Каменные, потрескавшиеся и замшелые каменные кирпичи','Каменные полублоки и ступени (валуны)','Ковёр из мха, кусты азалии, трава','Стена из замшелого булыжника и фонари (столбики)']},
  {id:'i15',cat:'path',name:'Крытый мост',photo:'ideas/i15.jpg',desc:'Деревянный мост с крышей через реку: каменные опоры, стены с косыми балками крест-накрест, фонари внутри, двускатная крыша.',mat:['Каменные кирпичи (опоры)','Еловые или тёмные дубовые брёвна, доски, заборы','Ступени и полублоки (крыша)','Фонари']}
 ];
 const ALL=[...BUILDS,...IDEAS];
@@ -682,7 +716,7 @@ function renderBuild(){
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-cat]');if(c){S.cat=c.dataset.cat;save();renderList();return}
-  const o=e.target.closest('[data-open]');if(o){S.b=o.dataset.open;S.bd=1;S.bp='view';save();renderBuild();$('sub').textContent=item(S.b).name;scrollTo(0,0);return}
+  const o=e.target.closest('[data-open]');if(o&&o.dataset.open){S.b=o.dataset.open;S.bd=1;S.bp='view';save();if(location.hash!='#builds'){location.hash='#builds';scrollTo(0,0);return}renderBuild();$('sub').textContent=item(S.b).name;scrollTo(0,0);return}
   const p=e.target.closest('[data-bp]');if(p){S.bp=p.dataset.bp;save();renderBuild();return}
 });
 $('bback').addEventListener('click',()=>{S.bd=0;save();renderBuild();$('sub').textContent='Каталог построек и идей';scrollTo(0,0)});
@@ -759,18 +793,19 @@ const GOALS=[
 const RANKS=[[0,'Новичок'],[60,'Выживший'],[150,'Фермер'],[300,'Искатель'],[550,'Ветеран'],[850,'Легенда хардкора']];
 const rarity=p=>p>=100?'r4':p>=50?'r3':p>=25?'r2':'r1';
 function diaryDay(){const e=(window.DIARY||{}).entries||[];return e.length?Math.max(...e.map(x=>x.day)):0}
+const PR=window.PROGRESS||{done:[],goals:[]};const PD=new Set(PR.done||[]);
 function renderGoals(){
   const dd=diaryDay(),f=S.gf||'all';
   document.querySelectorAll('[data-gf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gf==f));
   let score=0,done=0,total=0;
   $('glist').innerHTML=GOALS.map((cat,ci)=>{
     let cd=0;
-    const items=cat[2].map((g,gi)=>{const id=`g${ci}-${gi}`,auto=g[4]!=null,ok=auto?dd>=g[4]:!!S.chk[id];total++;if(ok){done++;cd++;score+=g[3]}
+    const items=cat[2].map((g,gi)=>{const id=`g${ci}-${gi}`,auto=g[4]!=null,fixed=PD.has(id),ok=auto?dd>=g[4]:fixed||!!S.chk[id];total++;if(ok){done++;cd++;score+=g[3]}
       if(f=='open'&&ok)return'';
-      return `<label class="goal ${rarity(g[3])} ${ok?'done':''}">${auto?`<input type="checkbox" ${ok?'checked':''} disabled aria-label="${esc(g[1])}">`:`<input type="checkbox" data-g="${id}" ${ok?'checked':''} aria-label="${esc(g[1])}">`}<span class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[g[0]]||''}</svg></span><span><b>${esc(g[1])}</b><small>${esc(g[2])}${auto?` <span class="auto">· сейчас день ${dd}</span>`:''}</small></span><span class="pts">+${g[3]}</span></label>`}).join('');
+      return `<label class="goal ${rarity(g[3])} ${ok?'done':''}">${auto?`<input type="checkbox" ${ok?'checked':''} disabled aria-label="${esc(g[1])}">`:fixed?`<input type="checkbox" checked disabled aria-label="${esc(g[1])}">`:`<input type="checkbox" data-g="${id}" ${ok?'checked':''} aria-label="${esc(g[1])}">`}<span class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[g[0]]||''}</svg></span><span><b>${esc(g[1])}${fixed?'<span class="saved">сохранено</span>':''}</b><small>${esc(g[2])}${auto?` <span class="auto">· сейчас день ${dd}</span>`:''}</small></span><span class="pts">+${g[3]}</span></label>`}).join('');
     return items?`<div class="card gcat"><h3>${cat[0]}<span>${cd} из ${cat[2].length}</span></h3><p class="mut" style="margin-bottom:4px">${cat[1]}</p>${items}</div>`:'';
-  }).join('')||'<div class="card"><p>Все цели выполнены. Ты легенда!</p></div>';
-  $('gscore').textContent=score;$('gdone').textContent=done;$('gof').textContent=`из ${total} целей`;
+  }).join('')||'<div class="card"><p>Все достижения получены. Ты легенда!</p></div>';
+  $('gscore').textContent=score;$('gdone').textContent=done;$('gof').textContent=`из ${total} достижений`;
   let r=0;for(let i=0;i<RANKS.length;i++)if(score>=RANKS[i][0])r=i;
   $('grank').textContent=RANKS[r][1];
   const nx=RANKS[r+1];
@@ -780,6 +815,27 @@ function renderGoals(){
 document.addEventListener('change',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){S.chk[g]=e.target.checked;save();renderGoals()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){S.gf=b.dataset.gf;save();renderGoals()}});
 renderGoals();
+
+// цели
+function renderPlans(){
+  let done=0,total=0,cur=0;
+  const isDone=id=>PD.has(id)||!!S.chk[id];
+  const html=(PR.goals||[]).map((g,gi)=>{
+    const its=g.items||[];let d=0;
+    const steps=its.map(it=>{const ok=isDone(it.id),fx=PD.has(it.id);total++;if(ok){done++;d++}
+      return `<li><label><input type="checkbox" ${fx?'checked disabled':`data-p="${it.id}" ${ok?'checked':''}`}><span class="sn">${esc(it.id.slice(1))}</span><span class="st">${esc(it.t)}${fx?'<span class="saved">сохранено</span>':''}${it.hint?`<span class="hint">${esc(it.hint)}</span>`:''}</span>${it.img?`<button type="button" class="gthumb" data-open="${esc(it.open||'')}" aria-label="Открыть постройку"><img src="${esc(it.img)}" alt="" loading="lazy"></button>`:'<span></span>'}</label></li>`}).join('');
+    let gd;
+    if(its.length){gd=d==its.length}else{gd=isDone(g.id);total++;if(gd)done++}
+    if(!gd&&!cur)cur=gi+1;
+    const pct=its.length?d/its.length*100:(gd?100:0);
+    return `<div class="card goalc ${gd?'done':''}"><div class="gh"><span class="gnum">${gd?'✓':gi+1}</span><div><h3>${esc(g.title)}</h3><div class="prog"><i style="width:${pct}%"></i></div><small>${its.length?`${d} из ${its.length} шагов`:gd?'выполнено':'не начато'}</small></div></div>`+
+      (its.length?`<ul class="steps2">${steps}</ul>`:`<label class="single"><input type="checkbox" ${PD.has(g.id)?'checked disabled':`data-p="${g.id}" ${gd?'checked':''}`}><span>Готово${PD.has(g.id)?'<span class="saved">сохранено</span>':''}</span></label>`)+
+      (g.img?`<button type="button" class="gbig" data-open="${esc(g.open||'')}" aria-label="Открыть постройку"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"></button>`:'')+`</div>`}).join('');
+  $('plist').innerHTML=html||'<div class="card"><p>Целей пока нет.</p></div>';
+  $('pdone').textContent=done;$('pof').textContent=`из ${total} шагов`;$('pcur').textContent=cur||'✓';
+}
+document.addEventListener('change',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p){S.chk[p]=e.target.checked;save();renderPlans()}});
+renderPlans();
 
 function marks(){
   document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!S.chk[e.dataset.c]);
@@ -867,10 +923,10 @@ renderDiary();
 function route(){
   let h=(location.hash||'#diary').slice(1);
   if(['view','layers','blocks'].includes(h)){S.bp=h;S.bd=1;history.replaceState(null,'','#builds');h='builds'}
-  const id=['diary','builds','goals'].includes(h)?h:'diary';
+  const id=['diary','builds','ach','goals'].includes(h)?h:'diary';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('sub').textContent=id=='goals'?'Достижения и цели':id=='diary'?'Записи и скриншоты из мира':S.bd?item(S.b).name:'Каталог построек и идей';
+  $('sub').textContent=id=='ach'?'Достижения':id=='goals'?'Мои цели':id=='diary'?'Записи и скриншоты из мира':S.bd?item(S.b).name:'Каталог построек и идей';
   if(id=='builds')renderBuild();
 }
 addEventListener('hashchange',route);
