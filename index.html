@@ -14,7 +14,7 @@
    PICTURE each build drawn from its own block data, front and top; the layer grid as large as the phone allows
    COLOUR taiga: spruce-green band, warm wood, grey stone, gold accent, a red line for hardcore danger
    TYPE Pixelify Sans for titles and figures + Rubik for text
-   LAYOUT build chips under the header, one tab at a time, tab bar at the bottom for the thumb */
+   LAYOUT one tab at a time: diary, builds catalogue with a detail view, goals, tab bar at the bottom for the thumb */
 :root{color-scheme:light dark;--bg:light-dark(#e9f1e4,#0f1a16);--ink:light-dark(#16211b,#eef4ef);--panel:light-dark(#fffdf8,#17241f);--line:light-dark(#d6dccd,#2b3d35);--mut:light-dark(#57655c,#a7b8ae);--band:#2f5a3a;--soil:#7a4a2b;--acc:light-dark(#2f6b3e,#7fd08f);--gold:light-dark(#a86a00,#f2b632);--red:light-dark(#b3261e,#ff8a80);--cell:light-dark(#f3f0e6,#1d2c26)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -26,10 +26,26 @@ header{background:var(--band);border-bottom:8px solid var(--soil);color:#fff;pad
 header .in{max-width:900px;margin:auto}
 h1{font-size:clamp(24px,6vw,38px);line-height:1.05}
 header p{margin:2px 0 0;opacity:.9;font-size:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;max-width:900px;margin:auto;scrollbar-width:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font:500 14px Rubik,sans-serif;cursor:pointer;white-space:nowrap}
-.chips button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
-.chips.off{display:none}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cats button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 14px;min-height:42px;font:500 15px Rubik,sans-serif;cursor:pointer;white-space:nowrap}
+.cats button span{color:var(--mut);margin-left:4px;font-size:13px}
+.cats button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.cats button[aria-pressed=true] span{color:#dfe9df}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5em),1fr));gap:12px;margin-bottom:14px}
+.bcard{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;overflow:hidden;padding:0;cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s,box-shadow .15s}
+.bcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.bcard .th{position:relative;aspect-ratio:4/3;background:linear-gradient(light-dark(#cfe6f5,#16263a),light-dark(#eef6fb,#1b2f3d))}
+.bcard .th img,.bcard .th svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bcard .pl{position:absolute;left:6px;top:6px;background:var(--band);color:#fff;font:700 12px "Pixelify Sans",sans-serif;padding:2px 7px;border-radius:4px}
+.bcard b{display:block;padding:8px 10px 0;font-weight:500;line-height:1.25}
+.bcard small{display:block;padding:2px 10px 10px;color:var(--mut);font-size:12px}
+.back{justify-self:start;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:500 15px Rubik,sans-serif;cursor:pointer}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
+.seg[hidden],#photo:empty{display:none}
+.pane{display:grid;gap:16px}
+.pane[hidden]{display:none}
+#bdet{display:grid;gap:16px}
+#bdet[hidden]{display:none}
 main{max-width:900px;margin:auto;padding:12px 16px 16px}
 .tab{display:none}
 .tab.on{display:grid;gap:16px}
@@ -57,7 +73,7 @@ p{margin:0}
 .lv{flex:1;text-align:center;line-height:1.15}
 .lv b{display:block;font:700 22px "Pixelify Sans",sans-serif}
 .lv span{font-size:13px;color:var(--mut)}
-.stage{height:calc(100svh - 250px);min-height:300px;max-height:900px;border-radius:8px;background:var(--cell);touch-action:pan-y}
+.stage{height:calc(100svh - 300px);min-height:300px;max-height:900px;border-radius:8px;background:var(--cell);touch-action:pan-y}
 .leg{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .leg li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center}
 .leg svg{width:28px;height:28px}
@@ -90,7 +106,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--band);margin:0}
 .mobs td:first-child{font-weight:500;width:34%}
 .note{background:var(--bg);border-radius:6px;padding:10px 12px;font-size:14px}
 .reset{margin-top:10px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;min-height:40px;padding:0 12px;font:14px Rubik,sans-serif;cursor:pointer}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 nav.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 2px 6px;min-height:60px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500}
 nav.tabs svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--acc)}
@@ -164,8 +180,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #lbn{right:10px;top:50%;margin-top:-26px}
 .lb .lbc{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font:500 15px Rubik,sans-serif;padding:0 16px}
 .lb .lbc b{font:700 18px "Pixelify Sans",sans-serif;display:block}
-nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
-nav.tabs a{font-size:12px}
+nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ghero{background:var(--band);color:#fff;border-radius:8px;padding:18px 16px 22px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 22px;align-items:end;position:relative;overflow:hidden}
 .ghero .k{font:700 clamp(36px,10vw,56px)/1 "Pixelify Sans",sans-serif;color:#f2d36b}
 .ghero .l{font-size:14px;opacity:.85}
@@ -196,7 +211,6 @@ nav.tabs a{font-size:12px}
 </head>
 <body>
 <header><div class="in"><h1>Дневник выживания</h1><p id="sub"></p></div></header>
-<div class="chips" id="chips" role="group" aria-label="Постройка"></div>
 <main>
   <section class="tab" id="diary">
     <div class="dhero">
@@ -212,40 +226,53 @@ nav.tabs a{font-size:12px}
     <div id="feed"></div>
   </section>
 
-  <section class="tab" id="view">
-    <div id="photo"></div>
-    <div class="fig front"><svg id="front" role="img" aria-label="Вид спереди"></svg></div>
-    <div class="card nums" id="nums"></div>
-    <div class="card"><h2 id="bname"></h2><p id="bdesc"></p><p class="mut" id="bnote" style="margin-top:8px"></p></div>
-    <div><div class="fig topv"><svg id="topall" role="img" aria-label="Вид сверху"></svg></div><p class="cap" id="topcap"></p></div>
-    <div class="card"><h2>Порядок постройки</h2><div class="prog"><i id="p-steps"></i></div><ul class="todo" id="steps"></ul></div>
-  </section>
-
-  <section class="tab" id="layers">
-    <div class="bar">
-      <button type="button" id="prev" aria-label="Слой ниже">◀</button>
-      <div class="lv"><b id="lname"></b><span id="lsub"></span></div>
-      <button type="button" id="next" aria-label="Слой выше">▶</button>
-      <button type="button" class="rot" id="rot">Повернуть</button>
+  <section class="tab" id="builds">
+    <div id="blist">
+      <div class="cats" id="cats" role="group" aria-label="Раздел построек"></div>
+      <div class="bgrid" id="bgrid"></div>
+      <p class="mut">«План» — есть подробный план по слоям и подсчёт блоков. Остальное — идеи с фото: попроси Claude, и он сделает план для любой.</p>
     </div>
-    <div class="fig stage" id="stage"><svg id="grid" role="img" aria-label="Слой сверху"></svg></div>
-    <input type="range" id="rng" min="0" max="1" value="0" aria-label="Выбор слоя">
-    <p class="mut" id="hint"></p>
-    <div class="card"><ul class="leg" id="leg"></ul></div>
-  </section>
-
-  <section class="tab" id="blocks">
-    <div class="card" id="diffnote" hidden></div>
-    <div class="card">
-      <h2>Что добыть</h2>
-      <div class="prog"><i id="p-raw"></i></div>
-      <ul class="list" id="raw"></ul>
-      <p class="mut" style="margin-top:10px">Камнерез: 1 блок → 1 ступень или 2 полублока. 1 бревно → 4 доски. Уголь посчитан на переплавку и факелы.</p>
-    </div>
-    <div class="card">
-      <h2>Что поставить</h2>
-      <div class="prog"><i id="p-items"></i></div>
-      <ul class="list" id="items"></ul>
+    <div id="bdet" hidden>
+      <button type="button" class="back" id="bback">‹ Все постройки</button>
+      <div id="photo"></div>
+      <div class="card"><span class="etag" id="bcat"></span><h2 id="bname"></h2><p id="bdesc"></p><p class="mut" id="bnote" style="margin-top:8px"></p></div>
+      <div class="seg seg3" id="bseg" role="group" aria-label="Что показать"><button type="button" data-bp="view">Вид</button><button type="button" data-bp="layers">Слои</button><button type="button" data-bp="blocks">Блоки</button></div>
+      <div id="pv" class="pane">
+        <div class="fig front"><svg id="front" role="img" aria-label="Вид спереди"></svg></div>
+        <div class="card nums" id="nums"></div>
+        <div><div class="fig topv"><svg id="topall" role="img" aria-label="Вид сверху"></svg></div><p class="cap" id="topcap"></p></div>
+        <div class="card"><h2>Порядок постройки</h2><div class="prog"><i id="p-steps"></i></div><ul class="todo" id="steps"></ul></div>
+      </div>
+      <div id="pl" class="pane">
+        <div class="bar">
+          <button type="button" id="prev" aria-label="Слой ниже">◀</button>
+          <div class="lv"><b id="lname"></b><span id="lsub"></span></div>
+          <button type="button" id="next" aria-label="Слой выше">▶</button>
+          <button type="button" class="rot" id="rot">Повернуть</button>
+        </div>
+        <div class="fig stage" id="stage"><svg id="grid" role="img" aria-label="Слой сверху"></svg></div>
+        <input type="range" id="rng" min="0" max="1" value="0" aria-label="Выбор слоя">
+        <p class="mut" id="hint"></p>
+        <div class="card"><ul class="leg" id="leg"></ul></div>
+      </div>
+      <div id="pb" class="pane">
+        <div class="card" id="diffnote" hidden></div>
+        <div class="card">
+          <h2>Что добыть</h2>
+          <div class="prog"><i id="p-raw"></i></div>
+          <ul class="list" id="raw"></ul>
+          <p class="mut" style="margin-top:10px">Камнерез: 1 блок → 1 ступень или 2 полублока. 1 бревно → 4 доски. Уголь посчитан на переплавку и факелы.</p>
+        </div>
+        <div class="card">
+          <h2>Что поставить</h2>
+          <div class="prog"><i id="p-items"></i></div>
+          <ul class="list" id="items"></ul>
+        </div>
+      </div>
+      <div id="pi" class="pane">
+        <div class="card"><h2>Из чего строить</h2><ul class="rules" id="imat"></ul><p class="mut" style="margin-top:10px">Материалы определены по фото, точные блоки могут отличаться.</p></div>
+        <div class="card note">Плана по слоям для этой постройки пока нет. Напиши Claude «сделай план для „<b id="iname"></b>“» — он посчитает блоки и разложит по слоям.</div>
+      </div>
     </div>
   </section>
 
@@ -265,9 +292,7 @@ nav.tabs a{font-size:12px}
 
 <nav class="tabs" aria-label="Разделы">
   <a href="#diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>Дневник</a>
-  <a href="#view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Постройки</a>
-  <a href="#layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></svg>Слои</a>
-  <a href="#blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Блоки</a>
+  <a href="#builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Постройки</a>
   <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8 20h8M9 17h6v3H9z"/></svg>Цели</a>
 </nav>
 
@@ -429,23 +454,50 @@ function site(W){
 }
 
 const BUILDS=[
- {id:'s1',name:'Стартовый дом',make:starter1,desc:'Домик 7 × 7 из того, что есть в первые дни: булыжник снизу, дубовые стены, углы из брёвен, еловая крыша. Внутри кровать, верстак, печь и два сундука. На трубе костёр — дым видно издалека, легко найти дом.',
+ {id:'s1',cat:'build',name:'Стартовый дом',make:starter1,desc:'Домик 7 × 7 из того, что есть в первые дни: булыжник снизу, дубовые стены, углы из брёвен, еловая крыша. Внутри кровать, верстак, печь и два сундука. На трубе костёр — дым видно издалека, легко найти дом.',
   note:'Строится за один день. Правая стена специально сделана так, чтобы потом прорезать проход в пристройку.',
   steps:['Выбери ровное место у воды и деревьев, лучше рядом с тайгой','Слой 1: булыжник по контуру 7 × 7, внутри еловые доски','Слой 2: стены — внизу булыжник, по углам дубовые брёвна, оставь проём под дверь','Слои 3–4: дубовые доски, окна, дверь, внутри кровать, верстак, печь, сундуки','Слой 5: балка из брёвен спереди и сзади, первые ступени крыши','Слои 6–9: крыша из еловых ступеней, треугольники заполнить досками','Труба из булыжника и костёр сверху','Крыльцо: ступень у двери, два забора с фонарями']},
- {id:'s2',name:'Дом: расширение',make:starter2,base:'s1',desc:'Второй этап того же дома: пристройка-кладовая 5 × 5 с проходом из дома, пшеничная ферма 9 × 9 с водой в центре и загон для животных за домом. Тропинки ведут от двери к ферме и загону.',
+ {id:'s2',cat:'build',name:'Дом: расширение',make:starter2,base:'s1',desc:'Второй этап того же дома: пристройка-кладовая 5 × 5 с проходом из дома, пшеничная ферма 9 × 9 с водой в центре и загон для животных за домом. Тропинки ведут от двери к ферме и загону.',
   note:'На слоях блоки первого этапа показаны бледно, ярко — только то, что надо достроить. Красный крест — убрать.',
   steps:['Сломай блок и стекло в правой стене — это проход в пристройку','Пристройка: пол, стены, окна, плоская крыша из еловых полублоков','Закрой досками щель под крышей дома над пристройкой','Поставь сундуки в кладовой','Ферма: вспаши землю 9 × 9, в центр ведро воды, посади семена','Обнеси ферму забором, калитка к дому, факелы на углы','Загон 9 × 7 за домом, калитка, сено, факелы на углы','Протопчи тропинки лопатой']},
- {id:'site',name:'Участок целиком',make:site,base:'s2',desc:'Дом с расширением и украшения вокруг: колодец справа от входа, два фонарных столба у крыльца, пугало у фермы, статуя лисы на лужайке и дорожка от крыльца.',
+ {id:'site',cat:'build',name:'Участок целиком',make:site,base:'s2',desc:'Дом с расширением и украшения вокруг: колодец справа от входа, два фонарных столба у крыльца, пугало у фермы, статуя лисы на лужайке и дорожка от крыльца.',
   note:'Здесь ярко показан только декор, всё остальное — бледно. Фонари заодно освещают двор, а на хардкоре свет — это защита от мобов.',
   steps:['Поставь фонарные столбы у крыльца — свет сразу делает двор безопаснее','Колодец справа от входа','Пугало у западной стороны фермы','Статуя лисы на лужайке перед домом','Дорожка от крыльца вперёд']},
- {id:'taiga',name:'Таёжный домик',make:taiga,photo:true,desc:'Таёжный стартовый дом по мотивам постройки KoalaBuilds. Стены из еловых досок, углы и колонна из обтёсанных еловых брёвен, крыша из булыжника с гранитным краем, фундамент из каменных кирпичей.',
+ {id:'taiga',cat:'build',name:'Таёжный домик',make:taiga,photo:'house.jpg',credit:'постройка KoalaBuilds',desc:'Таёжный стартовый дом по мотивам постройки KoalaBuilds. Стены из еловых досок, углы и колонна из обтёсанных еловых брёвен, крыша из булыжника с гранитным краем, фундамент из каменных кирпичей.',
   note:'Размеры прикинуты по картинке. Задняя стена и боковые окна додуманы, интерьера нет.',
   steps:['Площадка 23 × 11 блоков','Слой 1: фундамент из каменных кирпичей, пол, крыльцо 8 × 2 со ступенями','Слои 2–4: стены, углы и колонна из брёвен, проёмы под дверь и окна','Слои 5–6: правая часть выше на 2 блока','Крыша: левый скат у края пологий, дальше крутой; правый пологий. Край — гранит','Фронтоны досками, колонна до слоя 11, конёк','Труба, окна, двойная дверь','Декор: люки над дверью, фонари на цепях, клумба, навес']},
- {id:'well',name:'Колодец',make:well,desc:'Колодец 3 × 3 с крышей из еловых ступеней и фонарём внутри. Вода настоящая: можно набирать ведром.',note:'В центре копни на 1 блок вниз и залей воду, чтобы колодец выглядел глубже.',steps:['Кольцо из 8 булыжников','В центре копни на 1 вниз, залей 2 блока воды','Заборы по углам в 2 блока высотой','Крыша: ступени по кругу, в центре доска и полублок сверху','Фонарь под крышу']},
- {id:'lamp',name:'Фонарный столб',make:lamp,desc:'Столб с двумя фонарями. Ставь вдоль дорожек и у входа: красиво и мобы не появятся рядом.',note:'Фонарь вешается под забор: ставь его, кликая по нижней стороне забора.',steps:['Основание — стена из каменного кирпича','Три забора вверх','Два забора в стороны на верхнем уровне','Фонари под боковые заборы','Еловый полублок сверху']},
- {id:'crow',name:'Пугало',make:scarecrow,desc:'Пугало для фермы: забор вместо ног, сноп сена вместо тела, заборы-руки и тыква-голова.',note:'Тыкву вырежи ножницами, чтобы появилось лицо.',steps:['Два забора вверх','Сноп сена','Заборы по бокам сена — руки','Резная тыква сверху']},
- {id:'fox',name:'Статуя лисы',make:fox,desc:'Лиса в полный рост из шерсти на постаменте из андезита: оранжевое тело, белые грудь, морда и кончик хвоста, чёрные глаза.',note:'Оранжевую шерсть получишь, покрасив белую оранжевым красителем, или стриги оранжевых овец.',steps:['Постамент 10 × 4 из полированного андезита','Лапы — 4 забора','Тело 4 × 2 × 2 из оранжевой шерсти','Голова, белая морда и грудь, чёрные глаза, уши','Хвост с белым кончиком']}
+ {id:'well',cat:'mini',name:'Колодец',make:well,desc:'Колодец 3 × 3 с крышей из еловых ступеней и фонарём внутри. Вода настоящая: можно набирать ведром.',note:'В центре копни на 1 блок вниз и залей воду, чтобы колодец выглядел глубже.',steps:['Кольцо из 8 булыжников','В центре копни на 1 вниз, залей 2 блока воды','Заборы по углам в 2 блока высотой','Крыша: ступени по кругу, в центре доска и полублок сверху','Фонарь под крышу']},
+ {id:'lamp',cat:'decor',name:'Фонарный столб',make:lamp,desc:'Столб с двумя фонарями. Ставь вдоль дорожек и у входа: красиво и мобы не появятся рядом.',note:'Фонарь вешается под забор: ставь его, кликая по нижней стороне забора.',steps:['Основание — стена из каменного кирпича','Три забора вверх','Два забора в стороны на верхнем уровне','Фонари под боковые заборы','Еловый полублок сверху']},
+ {id:'crow',cat:'decor',name:'Пугало',make:scarecrow,desc:'Пугало для фермы: забор вместо ног, сноп сена вместо тела, заборы-руки и тыква-голова.',note:'Тыкву вырежи ножницами, чтобы появилось лицо.',steps:['Два забора вверх','Сноп сена','Заборы по бокам сена — руки','Резная тыква сверху']},
+ {id:'fox',cat:'decor',name:'Статуя лисы',make:fox,desc:'Лиса в полный рост из шерсти на постаменте из андезита: оранжевое тело, белые грудь, морда и кончик хвоста, чёрные глаза.',note:'Оранжевую шерсть получишь, покрасив белую оранжевым красителем, или стриги оранжевых овец.',steps:['Постамент 10 × 4 из полированного андезита','Лапы — 4 забора','Тело 4 × 2 × 2 из оранжевой шерсти','Голова, белая морда и грудь, чёрные глаза, уши','Хвост с белым кончиком']}
 ];
+
+
+const CATS=[['all','Все'],['build','Здания'],['farm','Фермы'],['decor','Декорации'],['mini','Мини-постройки'],['path','Тропинки и мосты']];
+const IDEAS=[
+ {id:'i01',cat:'decor',name:'Дерево с фонарями',photo:'ideas/i01.jpg',desc:'Декоративное дерево-бонсай: изогнутый ствол из брёвен, ветки из ступеней и полублоков, на концах веток торцы обтёсанных брёвен, пышные кроны. На цепях висят фонари.',mat:['Дубовые брёвна и обтёсанные брёвна для торцов веток','Дубовые ступени и полублоки','Листва азалии или дубовая листва','Фонари и цепи']},
+ {id:'i02',cat:'decor',name:'Стол для пикника',photo:'ideas/i02.jpg',credit:'@murai0009',desc:'Длинный стол с двумя скамьями. Столешница из обтёсанных брёвен на цепях-креплениях, скамьи из брёвен на коротких ножках.',mat:['Обтёсанные еловые брёвна (столешница)','Еловые брёвна (скамьи и опоры)','Еловые полублоки или люки (ножки)','Цепи']},
+ {id:'i03',cat:'decor',name:'Уличный фонарь',photo:'ideas/i03.jpg',credit:'@minecraft_clipzzz1',desc:'Фонарь на столбе: основание из резных каменных кирпичей, тонкий деревянный столб, сверху козырёк из досок и люков, фонарь висит на краю.',mat:['Резные каменные кирпичи, стена из каменного кирпича','Дубовый забор или обтёсанное бревно (столб)','Дубовые доски, полублоки и люки (козырёк)','Фонарь']},
+ {id:'i13',cat:'decor',name:'Пугала с тыквами',photo:'ideas/i13.jpg',desc:'Пара пугал для фермы: голова — светильник Джека, тело из терракоты, руки из заборов, шляпа из люков и полублоков, нога — забор на блоке.',mat:['Светильник Джека или резная тыква','Красная терракота','Дубовые заборы','Берёзовые или дубовые люки и полублоки (шляпа)'],note:'Есть и простое пугало с готовым планом — «Пугало» в декорациях.'},
+ {id:'i04',cat:'mini',name:'Колодец с воротом',photo:'ideas/i04.jpg',desc:'Каменное основание из замшелых кирпичей и булыжника, два столба из брёвен, крыша из досок с каменным краем. Ведро — бочка на цепи, сбоку ворот из бревна и забора.',mat:['Каменные и замшелые кирпичи, булыжник','Еловые или тёмные дубовые брёвна','Доски и ступени (крыша)','Светлый камень на край крыши: диорит или андезит','Цепь, бочка, забор'],note:'Есть и простой колодец с готовым планом — «Колодец».'},
+ {id:'i05',cat:'mini',name:'Рыночный прилавок',photo:'ideas/i05.jpg',credit:'@coreyperfectgaming',desc:'Прилавок под полосатым навесом из красной и белой шерсти, по бокам красные флаги. Стойка из досок и брёвен, столбы из гранита, внутри сундук и фонарь. За прилавок можно поставить жителя.',mat:['Дубовые доски, ступени, полублоки и брёвна','Гранит или полированный гранит (столбы)','Красная и белая шерсть (навес)','Красные флаги','Сундук, фонарь']},
+ {id:'i06',cat:'mini',name:'Вход в шахту',photo:'ideas/i06.jpg',credit:'@crafting.iq',desc:'Деревянная арка у входа в шахту: брёвна и ступени, фонари на цепях, рельсы с вагонетками, рядом бочки и блок руды. Красиво оформит вход в твои каньоны.',mat:['Еловые или дубовые брёвна, доски, ступени','Люки и заборы','Фонари и цепи','Рельсы и вагонетки','Бочки, тропинка, грубая земля']},
+ {id:'i17',cat:'mini',name:'Простой лагерь',photo:'ideas/i17.jpg',credit:'@slimemc2',desc:'Стоянка у костра: палатка из белой шерсти и ступеней, костёр с котлом на подвесе, скамьи из брёвен, навес-пергола, сундуки и бочки. Похоже на твою палатку из шерсти — можно достроить вокруг неё.',mat:['Белая шерсть','Еловые ступени и брёвна','Костёр, котёл, заборы','Булыжник или гравий для площадки','Сундуки, бочки, фонари']},
+ {id:'i19',cat:'mini',name:'Пруд с кувшинками',photo:'ideas/i19.jpg',desc:'Неглубокий пруд в каменной обрамке: кувшинки, водоросли, мостки из досок, фонари на столбиках и бамбук по краям. Можно запустить рыбок.',mat:['Булыжник, андезит, их ступени и полублоки','Вода, кувшинки, водоросли','Дубовые доски и полублоки (мостки)','Фонари, бамбук']},
+ {id:'i07',cat:'build',name:'Мастерская кузнеца',photo:'ideas/i07.jpg',desc:'Открытая мастерская: стены из досок и брёвен, крыша из булыжника, в глубине горн из каменных кирпичей. Внутри наковальня, точило, бочки и рамки с инструментами.',mat:['Дубовые доски и брёвна','Каменные кирпичи (горн)','Булыжник и его ступени (крыша)','Плавильная печь, наковальня, точило, кузнечный стол','Бочки, сундуки, рамки, фонари']},
+ {id:'i08',cat:'build',name:'Бревенчатый дом с верандой',photo:'ideas/i08.jpg',desc:'Уютный дом в тайге: каркас из еловых брёвен, стены из досок, асимметричная крыша с торцами брёвен, каменная труба, веранда с перилами, фонари на цепях и цветы в ящиках.',mat:['Еловые брёвна, обтёсанные брёвна, доски','Ступени и полублоки (крыша)','Каменные кирпичи и булыжник (труба)','Заборы, люки','Фонари, цепи, цветы'],note:'Похож по стилю на «Таёжный домик», для которого план уже есть.'},
+ {id:'i09',cat:'build',name:'Комната зачарований',photo:'ideas/i09.jpg',credit:'Cryptozoology',desc:'Маленький домик под стол зачарований: стены из дубовых досок, крыша из ступеней, внутри книжные полки. По бокам от входа бочки и ящики с цветущей азалией.',mat:['Дубовые доски','Ступени из досок другой породы (крыша)','Книжные полки: 15 штук для максимальных чар','Стол зачарований','Бочки, люки, листва цветущей азалии']},
+ {id:'i16',cat:'build',name:'Большая кузница',photo:'ideas/i16.jpg',desc:'Двухэтажная кузница: каменный горн с огнём, плавильные печи, наковальня, стойки с бронёй, флаги, кирпичная труба с дымом и деревянная мансарда сверху.',mat:['Каменные кирпичи и булыжник','Тёмные доски и брёвна','Кирпичи и костёр (труба с дымом)','Плавильные печи, наковальня, точило','Стойки для брони, флаги, фонари']},
+ {id:'i10',cat:'farm',name:'Грядка тростника в рамке',photo:'ideas/i10.jpg',desc:'Тростник у воды в деревянной рамке: брёвна по углам с фонарями сверху, перила из заборов, люки как окошки, ступени посередине.',mat:['Тростник и вода','Еловые или тёмные брёвна','Заборы, люки, ступени','Фонари']},
+ {id:'i11',cat:'farm',name:'Тростник под навесом',photo:'ideas/i11.jpg',credit:'Melthie',desc:'Длинная грядка тростника под деревянной перголой: столбы из брёвен на каменных основаниях, сверху балки, с них свисают фонари.',mat:['Тростник и вода','Брёвна (столбы), стена из каменного кирпича','Доски и полублоки (балки)','Фонари','Люки для дорожки']},
+ {id:'i12',cat:'farm',name:'Ферма с трактором',photo:'ideas/i12.jpg',desc:'Грядка тростника под перголой и декоративный трактор: колёса из чернокамня, корпус из камня и люков. На сиденье можно посадить жителя.',mat:['Тростник и вода','Чернокамень и полированный чернокамень (колёса)','Камень, андезит, люки (корпус)','Брёвна и ступени (пергола)']},
+ {id:'i18',cat:'farm',name:'Загон для панд',photo:'ideas/i18.jpg',desc:'Вольер с бамбуком: стенка из брёвен на бирюзовом основании, внутри вода, мостики из досок, бамбуковые заросли и камни.',mat:['Брёвна и доски','Бирюзовые блоки: призмарин или бирюзовая терракота','Бамбук и вода','Камень, мох, люки']},
+ {id:'i14',cat:'path',name:'Пшеничные поля у реки',photo:'ideas/i14.jpg',credit:'Mufflerz',desc:'Поля пшеницы вдоль реки: извилистые тропинки, фонарные столбы, тростник по берегу, причалы с лодками и деревянный мостик.',mat:['Пшеница и вода','Тропинки (лопатой по траве)','Еловые доски, заборы, полублоки (причалы и мост)','Фонари на столбах','Тростник, лодка']},
+ {id:'i15',cat:'path',name:'Крытый мост',photo:'ideas/i15.jpg',desc:'Деревянный мост с крышей через реку: каменные опоры, стены с косыми балками крест-накрест, фонари внутри, двускатная крыша.',mat:['Каменные кирпичи (опоры)','Еловые или тёмные дубовые брёвна, доски, заборы','Ступени и полублоки (крыша)','Фонари']}
+];
+const ALL=[...BUILDS,...IDEAS];
+const isPlan=id=>BUILDS.some(b=>b.id==id);
+const item=id=>ALL.find(b=>b.id==id);
 
 const $=id=>document.getElementById(id);
 const stacks=n=>n<64?'':Math.floor(n/64)+' ст.'+(n%64?' + '+n%64:'');
@@ -525,10 +577,10 @@ function side(t,d,x,y,s){
 }
 
 // вид спереди
-function drawFront(){
-  const sv=$('front'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-  const r=get(S.b),nx=r.X1-r.X0+1,ny=r.Y1-Math.max(r.Y0,0)+1;
-  const s=Math.max(3,Math.floor(Math.min(W/(nx+2),H/(ny+2.4))));
+function drawFrontTo(sv,id){
+  const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+  const r=get(id),nx=r.X1-r.X0+1,ny=r.Y1-Math.max(r.Y0,0)+1;
+  const s=Math.max(2,Math.floor(Math.min(W/(nx+2),H/(ny+2.4))));
   const ox=Math.round((W-nx*s)/2),gy=H-s*1.2;
   let o=`<rect x="0" y="${gy}" width="${W}" height="${s*.4}" fill="#5a8f3a"/><rect x="0" y="${gy+s*.4}" width="${W}" height="${H}" fill="#7a4a2b"/>`;
   for(let y=0;y<=r.Y1;y++)for(let x=r.X0;x<=r.X1;x++){
@@ -538,8 +590,11 @@ function drawFront(){
   }
   sv.innerHTML=o;
 }
+const showing=p=>location.hash=='#builds'&&S.bd&&isPlan(S.b)&&(S.bp||'view')==p;
+function drawFront(){if(showing('view'))drawFrontTo($('front'),S.b)}
 // вид сверху целиком
 function drawTop(){
+  if(!showing('view'))return;
   const sv=$('topall'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
   const r=get(S.b),nx=r.X1-r.X0+1,nz=r.Z1-r.Z0+1;
   const s=Math.max(3,Math.floor(Math.min((W-12)/nx,(H-12)/nz)));
@@ -557,6 +612,7 @@ function dirOf(v,R){const K=T[v.t].s;if(K=='stair')return R?{R:'S',L:'N',B:'E',F
 const isRot=()=>S.rot===null?innerWidth<innerHeight:S.rot;
 const curL=()=>{const r=get(S.b),n=r.Y1-r.Y0;let L=S.L[S.b]||0;return Math.max(0,Math.min(n,L))};
 function drawGrid(){
+  if(!showing('layers'))return;
   const sv=$('grid'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
   const r=get(S.b),L=curL(),y=r.Y0+L,R=isRot();
   const nx=r.X1-r.X0+1,nz=r.Z1-r.Z0+1,cols=R?nz:nx,rows=R?nx:nz;
@@ -593,15 +649,30 @@ document.addEventListener('keydown',e=>{if(location.hash!='#layers'||e.target.ty
 
 // постройка: вид и блоки
 const row=(id,c,name,note,n)=>`<li><label><input type="checkbox" data-c="${id}"><span class="sw" style="background:${c}"></span><span>${esc(name)}${note?`<small>${esc(note)}</small>`:''}</span><span class="n"><b>${n}</b>${stacks(n)?`<small>${stacks(n)}</small>`:''}</span></label></li>`;
+const catName=c=>(CATS.find(x=>x[0]==c)||[,''])[1];
+function renderList(){
+  const f=S.cat||'all';
+  $('cats').innerHTML=CATS.map(([k,n])=>`<button type="button" data-cat="${k}" aria-pressed="${k==f}">${n}<span>${k=='all'?ALL.length:ALL.filter(b=>b.cat==k).length}</span></button>`).join('');
+  const list=ALL.filter(b=>f=='all'||b.cat==f);
+  $('bgrid').innerHTML=list.map(b=>`<button type="button" class="bcard" data-open="${b.id}"><span class="th">${b.photo?`<img src="${esc(b.photo)}" alt="" loading="lazy">`:`<svg data-thumb="${b.id}" aria-hidden="true"></svg>`}${isPlan(b.id)?'<span class="pl">План</span>':''}</span><b>${esc(b.name)}</b><small>${catName(b.cat)}</small></button>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('[data-thumb]').forEach(sv=>drawFrontTo(sv,sv.dataset.thumb)));
+}
 function renderBuild(){
-  const r=get(S.b),b=r.b;
-  document.querySelectorAll('#chips button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.b==S.b));
-  $('sub').textContent=b.name;
+  const b=item(S.b),plan=isPlan(S.b),bp=S.bp||'view';
+  $('blist').hidden=!!S.bd;$('bdet').hidden=!S.bd;
+  if(!S.bd){renderList();return}
+  $('bcat').textContent=catName(b.cat)+(plan?' · есть план':' · идея');
   $('bname').textContent=b.name;$('bdesc').textContent=b.desc;$('bnote').textContent=b.note||'';
-  $('photo').innerHTML=b.photo?'<figure class="photo"><img src="house.jpg" alt="Таёжный домик, оригинальная постройка" width="1080" height="1080" loading="lazy"><figcaption>Оригинал: постройка KoalaBuilds</figcaption></figure>':'';
+  const brief=plan&&bp!='view';$('bdesc').hidden=brief;$('bnote').hidden=brief||!b.note;
+  $('photo').innerHTML=b.photo&&!brief?`<figure class="photo"><img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">${b.credit?`<figcaption>Автор: ${esc(b.credit)}</figcaption>`:''}</figure>`:'';
+  $('bseg').hidden=!plan;
+  document.querySelectorAll('[data-bp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bp==bp));
+  $('pv').hidden=!plan||bp!='view';$('pl').hidden=!plan||bp!='layers';$('pb').hidden=!plan||bp!='blocks';$('pi').hidden=plan;
+  if(!plan){$('imat').innerHTML=(b.mat||[]).map(m=>`<li>${esc(m)}</li>`).join('');$('iname').textContent=b.name;return}
+  const r=get(S.b);
   const nx=r.X1-r.X0+1,nz=r.Z1-r.Z0+1,h=r.Y1-Math.max(0,r.Y0)+1,st=Object.values(r.cnt).reduce((a,c)=>a+Math.ceil(c/64),0);
   $('nums').innerHTML=`<div><div class="big">${r.total}</div><span>${r.added?'блоков достроить':'блоков и предметов'}</span></div><div><b>${nx} × ${nz}</b><br><span>площадка, высота ${h}</span></div><div><b>${r.Y1-r.Y0+1}</b><br><span>слоёв</span></div><div><b>${st}</b><br><span>стаков${st>27?`, ${Math.ceil(st/27)} сундука`:''}</span></div>`;
-  $('steps').innerHTML=b.steps.map((s,i)=>`<li><label><input type="checkbox" data-c="${b.id}-s${i}"><span>${esc(s)}</span></label></li>`).join('');
+  $('steps').innerHTML=b.steps.map((t,i)=>`<li><label><input type="checkbox" data-c="${b.id}-s${i}"><span>${esc(t)}</span></label></li>`).join('');
   $('raw').innerHTML=r.raw.map(([k,n])=>row(b.id+'-r-'+k,RES[k][1],RES[k][0],RES[k][2],n)).join('');
   $('items').innerHTML=Object.keys(r.cnt).sort((a,c)=>r.cnt[c]-r.cnt[a]).map(t=>row(b.id+'-i-'+t,T[t].c,T[t].n,'',r.cnt[t])).join('');
   const dn=$('diffnote');
@@ -609,8 +680,12 @@ function renderBuild(){
   marks();
   requestAnimationFrame(()=>{drawFront();drawTop();drawGrid()});
 }
-$('chips').innerHTML=BUILDS.map(b=>`<button type="button" data-b="${b.id}">${b.name}</button>`).join('');
-$('chips').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.b=t.dataset.b;save();renderBuild()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cat]');if(c){S.cat=c.dataset.cat;save();renderList();return}
+  const o=e.target.closest('[data-open]');if(o){S.b=o.dataset.open;S.bd=1;S.bp='view';save();renderBuild();$('sub').textContent=item(S.b).name;scrollTo(0,0);return}
+  const p=e.target.closest('[data-bp]');if(p){S.bp=p.dataset.bp;save();renderBuild();return}
+});
+$('bback').addEventListener('click',()=>{S.bd=0;save();renderBuild();$('sub').textContent='Каталог построек и идей';scrollTo(0,0)});
 
 // цели
 const ICON={
@@ -790,19 +865,20 @@ renderDiary();
 
 // вкладки
 function route(){
-  const h=(location.hash||'#diary').slice(1),id=['diary','view','layers','blocks','goals'].includes(h)?h:'diary';
+  let h=(location.hash||'#diary').slice(1);
+  if(['view','layers','blocks'].includes(h)){S.bp=h;S.bd=1;history.replaceState(null,'','#builds');h='builds'}
+  const id=['diary','builds','goals'].includes(h)?h:'diary';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('chips').classList.toggle('off',id=='goals'||id=='diary');
-  $('sub').textContent=id=='goals'?'Достижения и цели':id=='diary'?'Записи и скриншоты из мира':get(S.b).b.name;
-  requestAnimationFrame(()=>{drawFront();drawTop();drawGrid()});
+  $('sub').textContent=id=='goals'?'Достижения и цели':id=='diary'?'Записи и скриншоты из мира':S.bd?item(S.b).name:'Каталог построек и идей';
+  if(id=='builds')renderBuild();
 }
 addEventListener('hashchange',route);
 const ro1=new ResizeObserver(drawFront);ro1.observe($('front'));
 const ro2=new ResizeObserver(drawGrid);ro2.observe($('grid'));
 const ro3=new ResizeObserver(drawTop);ro3.observe($('topall'));
-if(!BUILDS.some(b=>b.id==S.b))S.b='s1';
-renderBuild();route();
+if(!item(S.b)){S.b='s1';S.bd=0}
+route();
 }
 </script>
 </body>
