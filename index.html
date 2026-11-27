@@ -104,6 +104,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .hearts{display:flex;gap:4px;align-items:center}
 .hearts svg{width:22px;height:22px}
 .dhero .soil{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--soil)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;gap:4px}
+.seg button{min-height:44px;border:0;border-radius:6px;background:none;color:var(--mut);font:500 15px Rubik,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
 .tl{position:relative;display:grid;gap:18px;padding-left:22px}
 .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
 .dayh{position:relative;font:700 22px "Pixelify Sans",sans-serif;margin:6px 0 -6px}
@@ -149,6 +152,7 @@ nav.tabs a{font-size:12px}
       </div>
       <div class="soil"></div>
     </div>
+    <div class="seg" role="group" aria-label="Порядок записей"><button type="button" data-ord="new">Сначала новые</button><button type="button" data-ord="old">С самого начала</button></div>
     <div id="feed"></div>
   </section>
 
@@ -612,7 +616,9 @@ let ENT=[];
 function renderDiary(){
   const D=window.DIARY||{};
   $('wname').textContent=D.world||'Хардкор-выживание';
-  const list=(D.entries||[]).slice().sort((a,b)=>(b.day-a.day)||((b.n||0)-(a.n||0)));
+  const old=S.ord=='old';
+  document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ord=='old')==old));
+  const list=(D.entries||[]).slice().sort((a,b)=>((b.day-a.day)||((b.n||0)-(a.n||0)))*(old?-1:1));
   ENT=list;
   const dead=list.some(e=>e.type=='death');
   $('dday').textContent=list.length?Math.max(...list.map(e=>e.day)):1;
@@ -630,6 +636,7 @@ function renderDiary(){
   }
   $('feed').innerHTML=o+'</div>';
 }
+document.addEventListener('click',e=>{const o=e.target.closest('[data-ord]');if(o){S.ord=o.dataset.ord;save();renderDiary();return}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){$('lbimg').src=b.dataset.lb;$('lb').classList.add('on')}});
 $('lb').addEventListener('click',()=>{$('lb').classList.remove('on');$('lbimg').removeAttribute('src')});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('lb').classList.remove('on')});
