@@ -76,7 +76,7 @@ window.DIARY={
 
     {day:9,n:1,size:"s",date:"27 ноября",title:"Белый медведь",
      text:"Продолжил исследовать зимний биом и наткнулся на белого медведя. Он недовольно рычал на меня.",
-     images:["diary/d9-bear-1.jpg","diary/d9-bear-2.jpg","diary/d9-bear-3.jpg","diary/d9-bear-4.jpg","diary/d9-bear-5.jpg"]},
+     images:["diary/d9-bear-2.jpg","diary/d9-bear-1.jpg","diary/d9-bear-3.jpg","diary/d9-bear-4.jpg","diary/d9-bear-5.jpg"]},
     {day:9,n:2,size:"l",date:"27 ноября",type:"milestone",title:"Железная броня!",
      text:"Наконец-то у меня полный комплект железной брони!",
      images:["diary/d9-armor-1.jpg"]},
