@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2f5a3a">
 <meta name="robots" content="noindex,nofollow">
-<title>Хардкор: план и постройки</title>
+<title>Дневник выживания</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -95,14 +95,63 @@ nav.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 2px 6px;min-hei
 nav.tabs svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--acc)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.dhero{background:var(--band);color:#fff;border-radius:8px;padding:18px 16px;display:grid;gap:12px;position:relative;overflow:hidden}
+.dhero h2{font-size:clamp(26px,7vw,40px);line-height:1.05;margin:0}
+.dhero .row{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline}
+.dhero .k{font:700 clamp(36px,10vw,56px)/1 "Pixelify Sans",sans-serif;color:#f2d36b}
+.dhero .l{font-size:14px;opacity:.85}
+.hearts{display:flex;gap:4px;align-items:center}
+.hearts svg{width:22px;height:22px}
+.dhero .soil{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--soil)}
+.tl{position:relative;display:grid;gap:18px;padding-left:22px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.dayh{position:relative;font:700 22px "Pixelify Sans",sans-serif;margin:6px 0 -6px}
+.dayh::before{content:"";position:absolute;left:-21px;top:8px;width:13px;height:13px;background:var(--band);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--band)}
+.dayh small{font:400 14px Rubik,sans-serif;color:var(--mut);margin-left:8px}
+.ent{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ent.gold{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.ent.death{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;background:#000}
+.gal button{flex:0 0 100%;scroll-snap-align:start;padding:0;border:0;background:none;cursor:zoom-in}
+.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ebody{padding:12px 14px 14px}
+.ebody h3{margin:0 0 4px}
+.ebody p{white-space:pre-line}
+.etag{display:inline-block;font-size:12px;font-weight:500;border-radius:4px;padding:1px 6px;margin-bottom:6px;background:var(--bg);color:var(--mut)}
+.ent.gold .etag{background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold)}
+.ent.death .etag{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.cnt{font-size:12px;color:var(--mut);padding:6px 14px 0}
+.empty{text-align:center;padding:28px 16px}
+.empty svg{width:96px;height:96px;margin:0 auto 10px;display:block}
+.how{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:48px;height:48px;border-radius:24px;border:0;background:rgba(255,255,255,.15);color:#fff;font:700 24px Rubik,sans-serif;cursor:pointer}
+nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs a{font-size:12px}
 @media(min-width:760px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>Хардкор: план и постройки</h1><p id="sub"></p></div></header>
+<header><div class="in"><h1>Дневник выживания</h1><p id="sub"></p></div></header>
 <div class="chips" id="chips" role="group" aria-label="Постройка"></div>
 <main>
+  <section class="tab" id="diary">
+    <div class="dhero">
+      <h2 id="wname">Хардкор-выживание</h2>
+      <div class="row">
+        <div><div class="k" id="dday">1</div><div class="l">день выживания</div></div>
+        <div><div class="k" id="dcount">0</div><div class="l">записей</div></div>
+        <div><div class="hearts" id="hearts"></div><div class="l" id="lifel">одна жизнь</div></div>
+      </div>
+      <div class="soil"></div>
+    </div>
+    <div id="feed"></div>
+  </section>
+
   <section class="tab" id="view">
     <div id="photo"></div>
     <div class="fig front"><svg id="front" role="img" aria-label="Вид спереди"></svg></div>
@@ -184,14 +233,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <button type="button" class="reset" id="resethard">Сбросить галочки хардкора</button></div>
   </section>
 </main>
+<div class="lb" id="lb" role="dialog" aria-label="Скриншот"><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="Закрыть">×</button></div>
 
 <nav class="tabs" aria-label="Разделы">
-  <a href="#view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Вид</a>
+  <a href="#diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg>Дневник</a>
+  <a href="#view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Постройки</a>
   <a href="#layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></svg>Слои</a>
   <a href="#blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Блоки</a>
   <a href="#hard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Хардкор</a>
 </nav>
 
+<script src="diary.js"></script>
 <script>
 {
 const T={
@@ -552,13 +604,44 @@ function marks(){
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){S.chk[c]=e.target.checked;save();marks()}});
 $('resethard').addEventListener('click',()=>{for(const k in S.chk)if(/^h\d/.test(k))delete S.chk[k];save();marks()});
 
+
+// дневник
+const HEART='<svg viewBox="0 0 9 8"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#e23b3b"/><path d="M1 1h1v1H1z" fill="#fff" opacity=".7"/></svg>';
+const DEAD='<svg viewBox="0 0 9 8"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#555"/></svg>';
+let ENT=[];
+function renderDiary(){
+  const D=window.DIARY||{};
+  $('wname').textContent=D.world||'Хардкор-выживание';
+  const list=(D.entries||[]).slice().sort((a,b)=>(b.day-a.day)||((b.n||0)-(a.n||0)));
+  ENT=list;
+  const dead=list.some(e=>e.type=='death');
+  $('dday').textContent=list.length?Math.max(...list.map(e=>e.day)):1;
+  $('dcount').textContent=list.length;
+  $('hearts').innerHTML=dead?DEAD:HEART;
+  $('lifel').textContent=dead?'мир окончен':'одна жизнь';
+  if(!list.length){$('feed').innerHTML=`<div class="card empty"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" fill="#9b6a3b"/><rect x="2" y="3" width="12" height="2" fill="#6e4b2a"/><rect x="4" y="7" width="8" height="1" fill="#e9dcc0"/><rect x="4" y="9" width="6" height="1" fill="#e9dcc0"/><rect x="4" y="11" width="7" height="1" fill="#e9dcc0"/><rect x="12" y="1" width="2" height="6" fill="#f2b632"/></svg><h3>Дневник пока пуст</h3><p class="mut" style="margin:6px 0 14px">Первая запись появится, когда пришлёшь скрин.</p><ol class="how" style="text-align:left;max-width:26em;margin:auto"><li>Сделай скриншот в игре (F2 на Java).</li><li>Кинь его в чат Claude.</li><li>Напиши номер дня и пару слов о моменте.</li></ol></div>`;return}
+  let o='<div class="tl">',last=null;
+  for(const [i,e] of list.entries()){
+    if(e.day!==last){o+=`<div class="dayh">День ${esc(e.day)}${e.date?`<small>${esc(e.date)}</small>`:''}</div>`;last=e.day}
+    const imgs=e.images||[];
+    o+=`<article class="ent ${e.type=='milestone'?'gold':e.type=='death'?'death':''}">`;
+    if(imgs.length)o+=`<div class="gal">${imgs.map((src,j)=>`<button type="button" data-lb="${esc(src)}" aria-label="Открыть скриншот"><img src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy"></button>`).join('')}</div>`+(imgs.length>1?`<div class="cnt">${imgs.length} скрина, листай вбок</div>`:'');
+    o+=`<div class="ebody">${e.type=='milestone'?'<span class="etag">Достижение</span>':e.type=='death'?'<span class="etag">Конец мира</span>':e.tag?`<span class="etag">${esc(e.tag)}</span>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></article>`;
+  }
+  $('feed').innerHTML=o+'</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){$('lbimg').src=b.dataset.lb;$('lb').classList.add('on')}});
+$('lb').addEventListener('click',()=>{$('lb').classList.remove('on');$('lbimg').removeAttribute('src')});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('lb').classList.remove('on')});
+renderDiary();
+
 // вкладки
 function route(){
-  const h=(location.hash||'#view').slice(1),id=['view','layers','blocks','hard'].includes(h)?h:'view';
+  const h=(location.hash||'#diary').slice(1),id=['diary','view','layers','blocks','hard'].includes(h)?h:'diary';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('chips').classList.toggle('off',id=='hard');
-  $('sub').textContent=id=='hard'?'План на хардкор':get(S.b).b.name;
+  $('chips').classList.toggle('off',id=='hard'||id=='diary');
+  $('sub').textContent=id=='hard'?'План на хардкор':id=='diary'?'Записи и скриншоты из мира':get(S.b).b.name;
   requestAnimationFrame(()=>{drawFront();drawTop();drawGrid()});
 }
 addEventListener('hashchange',route);
