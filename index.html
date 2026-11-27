@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, a survival handbook kept open on the phone while playing hardcore
+/* VOICE everyday, a survival diary and handbook kept open on the phone while playing hardcore
    IDEA a Minecraft blueprint booklet: pick a build, see it, flip its layers, tick off blocks and survival steps
    PICTURE each build drawn from its own block data, front and top; the layer grid as large as the phone allows
    COLOUR taiga: spruce-green band, warm wood, grey stone, gold accent, a red line for hardcore danger
@@ -134,6 +134,30 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .lb button{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:48px;height:48px;border-radius:24px;border:0;background:rgba(255,255,255,.15);color:#fff;font:700 24px Rubik,sans-serif;cursor:pointer}
 nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 nav.tabs a{font-size:12px}
+.ghero{background:var(--band);color:#fff;border-radius:8px;padding:18px 16px 22px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 22px;align-items:end;position:relative;overflow:hidden}
+.ghero .k{font:700 clamp(36px,10vw,56px)/1 "Pixelify Sans",sans-serif;color:#f2d36b}
+.ghero .l{font-size:14px;opacity:.85}
+.ghero .soil{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--soil)}
+.rank b{display:block;font:700 20px "Pixelify Sans",sans-serif}
+.rank span{font-size:13px;opacity:.85}
+.rbar{height:10px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden;margin:6px 0 4px}
+.rbar i{display:block;height:100%;width:0;background:#f2d36b;transition:width .3s}
+.gcat h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.gcat h3 span{font:400 14px Rubik,sans-serif;color:var(--mut)}
+.goal{display:grid;grid-template-columns:24px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.goal:last-child{border-bottom:0}
+.goal .ic{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;background:var(--bg)}
+.goal .ic svg{width:28px;height:28px}
+.goal b{display:block;font-weight:500}
+.goal small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.goal .pts{font:700 16px "Pixelify Sans",sans-serif;white-space:nowrap;color:var(--mut)}
+.goal.r2 .pts{color:var(--acc)}
+.goal.r3 .pts{color:var(--gold)}
+.goal.r4 .pts{color:#b05cd6}
+.goal.done .ic{background:color-mix(in srgb,var(--gold) 25%,transparent)}
+.goal.done b{text-decoration:line-through;color:var(--mut)}
+.goal .auto{font-size:12px;color:var(--acc);font-weight:500}
+@media(max-width:420px){.ghero{grid-template-columns:auto auto}.rank{grid-column:1/-1}}
 @media(min-width:760px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
@@ -193,48 +217,16 @@ nav.tabs a{font-size:12px}
     </div>
   </section>
 
-  <section class="tab" id="hard">
-    <div class="card danger">
-      <h2>Одна жизнь</h2>
-      <p>Сначала ночлег, щит и броня, приключения потом. Каждый этап закрывай целиком, прежде чем идти дальше.</p>
-      <div class="prog" style="margin-top:10px"><i id="p-hard"></i></div>
-      <p class="mut" id="hardcount"></p>
+  <section class="tab" id="goals">
+    <div class="ghero">
+      <div><div class="k" id="gscore">0</div><div class="l">очков</div></div>
+      <div><div class="k" id="gdone">0</div><div class="l" id="gof">из 0 целей</div></div>
+      <div class="rank"><b id="grank"></b><div class="rbar"><i id="gbar"></i></div><span id="gnext"></span></div>
+      <div class="soil"></div>
     </div>
-    <div id="phases" style="display:grid;gap:16px"></div>
-    <div class="card">
-      <h2>Всегда с собой</h2>
-      <ul class="kit">
-        <li>Щит в левой руке</li><li>Меч и топор</li><li>Ведро воды</li><li>Стак блоков</li><li>Еда, лучше стейк или хлеб</li><li>Факелы</li><li>Кирка про запас</li><li>Кровать, если уходишь далеко</li><li>Золотое яблоко, когда появится</li>
-      </ul>
-    </div>
-    <div class="card danger">
-      <h2>Никогда</h2>
-      <ol class="rules">
-        <li>Не копай прямо вниз: под тобой может быть лава или пещера.</li>
-        <li>Не копай прямо вверх над головой: сверху падает гравий и песок.</li>
-        <li>Не прыгай с высоты больше 3 блоков без воды внизу.</li>
-        <li>Не гуляй ночью далеко от дома и не пропускай сон больше 2 ночей подряд.</li>
-        <li>Не дерись с толпой. Отступи в узкий проход, где подходят по одному.</li>
-        <li>Не лезь в пещеры без железной брони и щита.</li>
-        <li>Не ломай блок, на котором стоишь в Незере.</li>
-        <li>Не смотри эндерменам в глаза.</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h2>Опасные мобы</h2>
-      <table class="mobs"><tbody>
-        <tr><td>Крипер</td><td>Слышишь шипение — отходи назад и поднимай щит. Бей с разбега, чтобы отбросить.</td></tr>
-        <tr><td>Скелет</td><td>Держи щит, сокращай дистанцию за укрытиями, не стой на открытом месте.</td></tr>
-        <tr><td>Зомби-детёныш</td><td>Очень быстрый. Не убегай, встречай щитом и бей сразу.</td></tr>
-        <tr><td>Паук-жокей</td><td>Скелет верхом на пауке. Уходи в дом и закрывай дверь.</td></tr>
-        <tr><td>Ведьма</td><td>Кидает зелья. Не подходи близко, лучше стреляй из лука или обходи.</td></tr>
-        <tr><td>Утопленник</td><td>С трезубцем бьёт издалека. Ночью держись подальше от рек и моря.</td></tr>
-        <tr><td>Фантом</td><td>Прилетает, если не спать 3 ночи. Просто спи каждую ночь.</td></tr>
-        <tr><td>Эндермен</td><td>Не смотри в глаза. Если разозлил — встань под потолок высотой 2 блока или в воду.</td></tr>
-      </tbody></table>
-    </div>
-    <div class="card"><p class="note">Резервная копия мира на Java лежит в папке <b>saves</b>. Копировать её или нет — решай сам, но от вылета игры копия точно спасёт.</p>
-      <button type="button" class="reset" id="resethard">Сбросить галочки хардкора</button></div>
+    <div class="seg" role="group" aria-label="Фильтр целей"><button type="button" data-gf="all">Все</button><button type="button" data-gf="open">Не выполнены</button></div>
+    <div id="glist" style="display:grid;gap:16px"></div>
+    <p class="mut">Цели «Прожить N дней» отмечаются сами по номеру дня из дневника. Остальные отмечай галочкой, когда получится.</p>
   </section>
 </main>
 <div class="lb" id="lb" role="dialog" aria-label="Скриншот"><img id="lbimg" alt=""><button type="button" id="lbx" aria-label="Закрыть">×</button></div>
@@ -244,7 +236,7 @@ nav.tabs a{font-size:12px}
   <a href="#view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Постройки</a>
   <a href="#layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/></svg>Слои</a>
   <a href="#blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Блоки</a>
-  <a href="#hard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Хардкор</a>
+  <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8 20h8M9 17h6v3H9z"/></svg>Цели</a>
 </nav>
 
 <script src="diary.js"></script>
@@ -588,25 +580,106 @@ function renderBuild(){
 $('chips').innerHTML=BUILDS.map(b=>`<button type="button" data-b="${b.id}">${b.name}</button>`).join('');
 $('chips').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;S.b=t.dataset.b;save();renderBuild()});
 
-// хардкор
-const PH=[
- ['Перед стартом','настройки',['Включить субтитры в настройках звука — будет видно шипение крипера и скелетов','Поднять яркость на максимум','Решить, делаешь ли резервные копии мира']],
- ['День 1','дожить до утра',['Нарубить 10–15 брёвен, сделать верстак и деревянную кирку','Набрать булыжник: каменные кирка, топор, меч','Найти 3 овцы и сделать кровать (3 шерсти + 3 доски)','Собрать еду: мясо, яблоки','До заката — укрытие: комната в холме 3 × 3, вход закрыт, факелы','Поспать, чтобы пропустить ночь и сохранить точку возрождения']],
- ['Дни 2–5','щит, железо, дом',['Сделать печь и переплавить мясо — сырое почти не насыщает','Найти железо у поверхности: сначала щит (6 досок + 1 железо)','Ведро — вода спасает от огня, лавы и падения','Построить «Стартовый дом» (вкладка Вид)','Осветить всё вокруг дома факелами или фонарями','Железная броня: шлем, нагрудник, поножи, ботинки']],
- ['Неделя 2','еда и прокачка',['Достроить «Дом: расширение» — кладовая, ферма, загон','Привести пару коров или овец в загон пшеницей','Поставить колодец и фонарные столбы — двор станет безопаснее','Приручить 2–3 волков костями','Копать за алмазами около Y −58 по освещённым туннелям','Стол зачарований: Защита на броню, Невесомость на ботинки']],
- ['Незер','только подготовленным',['Полный железный или алмазный доспех, щит, лук','Один золотой предмет брони, чтобы пиглины не нападали','Зелья огнестойкости','Стак булыжника для мостов и укрытий от гастов','Отметить путь к порталу, чтобы не заблудиться','Найти крепость и добыть огненные стержни']],
- ['Запасные жизни','по желанию',['Найти лесной особняк или пережить рейд — с вызывателей падает тотем бессмертия','Держать тотем во второй руке в опасных местах','Сделать золотые яблоки на крайний случай']]
+// цели
+const ICON={
+ shield:'<path d="M8 3h12v10c0 6-6 9-6 9s-6-3-6-9z" fill="#8a5f35"/><path d="M13 5h2v15h-2z" fill="#c9c9c9"/>',
+ armor:'<path d="M6 6l4-3h8l4 3-2 4v13H8V10z" fill="#d8d8d8"/><path d="M11 3h6v3h-6z" fill="#9a9a9a"/>',
+ heart:'<path d="M4 6h6v2h2V6h6v2h2v6h-2v2h-2v2h-2v2h-2v2h-2v-2H8v-2H6v-2H4v-2H2V8h2z" fill="#e23b3b" transform="translate(2,1)"/>',
+ house:'<path d="M14 3 3 12h3v12h16V12h3z" fill="#c39a5e"/><path d="M14 3 3 12h22z" fill="#6e4b2a"/><path d="M12 17h4v7h-4z" fill="#6e4a2a"/>',
+ well:'<path d="M5 14h18v9H5z" fill="#6f6f74"/><path d="M8 16h12v3H8z" fill="#3f76e4"/><path d="M4 6h20l-3-3H7z" fill="#6e4b2a"/><path d="M6 6h2v8H6zM20 6h2v8h-2z" fill="#7a522c"/>',
+ cow:'<path d="M5 9h16v9H5z" fill="#5a3b26"/><path d="M8 11h4v3H8zM15 9h3v3h-3z" fill="#eee"/><path d="M19 6h6v8h-6z" fill="#5a3b26"/><path d="M21 11h4v3h-4z" fill="#ddd"/><path d="M6 18h2v5H6zM17 18h2v5h-2z" fill="#3a2618"/>',
+ calf:'<path d="M8 12h11v7H8z" fill="#7a5236"/><path d="M17 9h5v6h-5z" fill="#7a5236"/><path d="M19 13h3v2h-3z" fill="#eee"/><path d="M9 19h2v4H9zM16 19h2v4h-2z" fill="#4a3020"/><circle cx="7" cy="7" r="3" fill="#f2c94c"/><path d="M6 10h2v4H6z" fill="#5a8f3a"/>',
+ wheat:'<path d="M13 4h2v20h-2z" fill="#c9a33b"/><path d="M9 6h4v3H9zM15 8h4v3h-4zM9 11h4v3H9zM15 13h4v3h-4z" fill="#e3c25a"/>',
+ cake:'<path d="M4 13h20v10H4z" fill="#d9a066"/><path d="M4 10h20v4H4z" fill="#fff"/><path d="M8 11h2v2H8zM13 11h2v2h-2zM18 11h2v2h-2z" fill="#d22"/>',
+ wolf:'<path d="M6 10h13v8H6z" fill="#ddd"/><path d="M17 6h7v8h-7z" fill="#ddd"/><path d="M18 3h2v3h-2zM22 3h2v3h-2z" fill="#ccc"/><path d="M17 12h7v2h-7z" fill="#d22"/><path d="M7 18h2v5H7zM15 18h2v5h-2z" fill="#bbb"/><path d="M2 9h4v2H2z" fill="#ddd"/>',
+ tag:'<path d="M4 8h14l6 6-6 6H4z" fill="#d6c7a1"/><circle cx="20" cy="14" r="2" fill="#7a522c"/><path d="M7 12h8v1H7zM7 15h6v1H7z" fill="#7a522c"/>',
+ leaf:'<path d="M14 3c7 3 9 10 5 16-4 4-11 3-13-2C3 10 9 4 14 3z" fill="#e8742a"/><path d="M14 6v18" stroke="#8a3d12" stroke-width="2"/>',
+ tent:'<path d="M14 4 3 23h22z" fill="#e9e2d0"/><path d="M14 10l-4 13h8z" fill="#6e4b2a"/>',
+ map:'<path d="M3 6l7-2 8 2 7-2v18l-7 2-8-2-7 2z" fill="#e9dcc0"/><path d="M8 12l4 3 4-5 4 4" stroke="#b3261e" stroke-width="2" fill="none"/>',
+ boat:'<path d="M2 15h24l-4 6H6z" fill="#8a5f35"/><path d="M5 15h18v-2H5z" fill="#6e4b2a"/><path d="M0 22h28v3H0z" fill="#3f76e4"/>',
+ sulfur:'<path d="M6 8h16v14H6z" fill="#d8cf3a"/><path d="M9 11h4v4H9zM16 14h3v3h-3z" fill="#a89e1c"/>',
+ diamond:'<path d="M14 3 24 12 14 25 4 12z" fill="#5ee6e0"/><path d="M14 3 19 12 14 25 9 12z" fill="#a8fff9"/>',
+ sword:'<path d="M19 3h5v5L12 20l-4-4z" fill="#d8d8d8"/><path d="M6 16l6 6-2 2-6-6z" fill="#6e4b2a"/><path d="M4 22h3v3H4z" fill="#3a2618"/>',
+ skull:'<path d="M6 6h16v12h-3v4H9v-4H6z" fill="#ddd"/><path d="M9 10h4v4H9zM15 10h4v4h-4z" fill="#222"/>',
+ totem:'<path d="M10 3h8v6h-8z" fill="#f2c94c"/><path d="M8 9h12v8H8z" fill="#e3b33a"/><path d="M11 5h2v2h-2zM15 5h2v2h-2z" fill="#2c7a3a"/><path d="M11 17h6v6h-6z" fill="#d9a62e"/>',
+ portal:'<path d="M6 2h16v24H6z" fill="#1d1430"/><path d="M9 5h10v18H9z" fill="#8a3cd6"/><path d="M11 8h3v4h-3zM15 14h2v5h-2z" fill="#c38bff"/>',
+ rod:'<path d="M12 3h4v22h-4z" fill="#f2b632"/><path d="M13 5h2v18h-2z" fill="#ffe27a"/>',
+ eye:'<path d="M3 14c4-7 18-7 22 0-4 7-18 7-22 0z" fill="#2f8f6a"/><circle cx="14" cy="14" r="4" fill="#0e3b2b"/>',
+ dragon:'<path d="M3 16h8l3-6 3 6h8l-4 7H7z" fill="#2a2140"/><path d="M12 12h4v3h-4z" fill="#b05cd6"/><path d="M11 8l3-5 3 5z" fill="#2a2140"/>',
+ wings:'<path d="M14 6 3 9l3 14 8-9z" fill="#9aa0b8"/><path d="M14 6l11 3-3 14-8-9z" fill="#b7bdd4"/>',
+ sun:'<circle cx="14" cy="14" r="7" fill="#f2c94c"/><path d="M13 1h2v4h-2zM13 23h2v4h-2zM1 13h4v2H1zM23 13h4v2h-4z" fill="#f2c94c"/>',
+ fox:'<path d="M6 11h12v7H6z" fill="#e8892e"/><path d="M17 7h7v7h-7z" fill="#e8892e"/><path d="M22 11h3v3h-3z" fill="#fff"/><path d="M17 4h2v3h-2zM21 4h2v3h-2z" fill="#e8892e"/><path d="M1 12h6v3H1z" fill="#e8892e"/><path d="M0 12h2v3H0z" fill="#fff"/>',
+ bell:'<path d="M9 6h10v12H9z" fill="#f2c94c"/><path d="M6 18h16v3H6z" fill="#d9a62e"/><path d="M13 3h2v3h-2z" fill="#6e4b2a"/>'
+};
+const GOALS=[
+ ['Первые шаги','Начало любого выживания',[
+  ['shield','Щит в руке','Скрафти щит: 6 досок и 1 железо',10],
+  ['armor','Железный рыцарь','Полный комплект железной брони',25],
+  ['house','Свой угол','Построй стартовый дом и поспи в своей кровати',25],
+  ['well','Колодец во дворе','Поставь колодец с настоящей водой',10],
+  ['bell','Сосед деревни','Проживи неделю рядом с деревней, не обидев ни одного жителя',25]]],
+ ['Дни выживания','Отмечаются сами по дневнику',[
+  ['sun','Первая неделя','Прожить 7 дней',10,7],
+  ['sun','Месяц на хардкоре','Прожить 30 дней',25,30],
+  ['sun','Полсотни','Прожить 50 дней',50,50],
+  ['sun','Сотка','Прожить 100 дней',100,100]]],
+ ['Фермер','Еда и животные',[
+  ['wheat','Хлебный край','Собери 64 пшеницы со своей фермы',10],
+  ['cow','Стадо','Загон, где живут 10 коров',25],
+  ['calf','Вечный телёнок','Дай малышу золотой одуванчик, чтобы он навсегда остался маленьким',25],
+  ['tag','Как тебя зовут','Скрафти бирку и дай имя любимому животному',10],
+  ['cake','Сладкая жизнь','Испеки торт и съешь его целиком',25]]],
+ ['Исследователь','Новые места из обновлений 26',[
+  ['boat','Путь по реке','Проплыви на лодке от деревни до ледяных пиков',10],
+  ['leaf','Золотая осень','Найди пятнистый лес с тополями',25],
+  ['tent','Брошенный лагерь','Найди заброшенный лагерь и забери карту из сундука',25],
+  ['map','По карте','Дойди до места, куда ведёт карта из лагеря',50],
+  ['sulfur','Серные пещеры','Найди серную пещеру и выберись живым',50],
+  ['diamond','Алмазы!','Найди первые алмазы',50]]],
+ ['Боец','Осторожно, жизнь одна',[
+  ['sword','Тихий крипер','Убей крипера, не дав ему взорваться',10],
+  ['wolf','Верный друг','Приручи волка и пройди с ним целую ночь',25],
+  ['skull','Без единой царапины','Проживи целый игровой день, не получив урона',25],
+  ['totem','Вторая жизнь','Добудь тотем бессмертия',100]]],
+ ['Легенда','Большие цели',[
+  ['portal','Врата в Незер','Построй портал и вернись живым',50],
+  ['rod','Огненные стержни','Добудь огненный стержень в крепости Незера',50],
+  ['eye','Око Эндера','Найди крепость в Обычном мире с помощью ока Эндера',50],
+  ['dragon','Победитель дракона','Победи Эндер-дракона на хардкоре',100],
+  ['wings','Крылья','Найди элитры в городе Энда',100],
+  ['fox','Скульптор','Построй статую лисы с вкладки «Постройки»',25]]]
 ];
-$('phases').innerHTML=PH.map((p,i)=>`<div class="card"><div class="phase"><h3>${p[0]}</h3><span class="mut">${p[1]}</span></div><ul class="todo">${p[2].map((t,j)=>`<li><label><input type="checkbox" data-c="h${i}-${j}"><span>${esc(t)}</span></label></li>`).join('')}</ul></div>`).join('');
+const RANKS=[[0,'Новичок'],[60,'Выживший'],[150,'Фермер'],[300,'Искатель'],[550,'Ветеран'],[850,'Легенда хардкора']];
+const rarity=p=>p>=100?'r4':p>=50?'r3':p>=25?'r2':'r1';
+function diaryDay(){const e=(window.DIARY||{}).entries||[];return e.length?Math.max(...e.map(x=>x.day)):0}
+function renderGoals(){
+  const dd=diaryDay(),f=S.gf||'all';
+  document.querySelectorAll('[data-gf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gf==f));
+  let score=0,done=0,total=0;
+  $('glist').innerHTML=GOALS.map((cat,ci)=>{
+    let cd=0;
+    const items=cat[2].map((g,gi)=>{const id=`g${ci}-${gi}`,auto=g[4]!=null,ok=auto?dd>=g[4]:!!S.chk[id];total++;if(ok){done++;cd++;score+=g[3]}
+      if(f=='open'&&ok)return'';
+      return `<label class="goal ${rarity(g[3])} ${ok?'done':''}">${auto?`<input type="checkbox" ${ok?'checked':''} disabled aria-label="${esc(g[1])}">`:`<input type="checkbox" data-g="${id}" ${ok?'checked':''} aria-label="${esc(g[1])}">`}<span class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[g[0]]||''}</svg></span><span><b>${esc(g[1])}</b><small>${esc(g[2])}${auto?` <span class="auto">· сейчас день ${dd}</span>`:''}</small></span><span class="pts">+${g[3]}</span></label>`}).join('');
+    return items?`<div class="card gcat"><h3>${cat[0]}<span>${cd} из ${cat[2].length}</span></h3><p class="mut" style="margin-bottom:4px">${cat[1]}</p>${items}</div>`:'';
+  }).join('')||'<div class="card"><p>Все цели выполнены. Ты легенда!</p></div>';
+  $('gscore').textContent=score;$('gdone').textContent=done;$('gof').textContent=`из ${total} целей`;
+  let r=0;for(let i=0;i<RANKS.length;i++)if(score>=RANKS[i][0])r=i;
+  $('grank').textContent=RANKS[r][1];
+  const nx=RANKS[r+1];
+  $('gbar').style.width=nx?((score-RANKS[r][0])/(nx[0]-RANKS[r][0])*100)+'%':'100%';
+  $('gnext').textContent=nx?`до звания «${nx[1]}» ещё ${nx[0]-score} очков`:'высшее звание';
+}
+document.addEventListener('change',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){S.chk[g]=e.target.checked;save();renderGoals()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){S.gf=b.dataset.gf;save();renderGoals()}});
+renderGoals();
 
 function marks(){
   document.querySelectorAll('[data-c]').forEach(e=>e.checked=!!S.chk[e.dataset.c]);
   const pr=(sel,bar)=>{const a=[...document.querySelectorAll(sel)];$(bar).style.width=(a.length?a.filter(e=>e.checked).length/a.length*100:0)+'%';return a};
   pr('#raw input','p-raw');pr('#items input','p-items');pr('#steps input','p-steps');
-  const h=pr('#phases input','p-hard');$('hardcount').textContent=`Выполнено ${h.filter(e=>e.checked).length} из ${h.length}`;
 }
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(c){S.chk[c]=e.target.checked;save();marks()}});
-$('resethard').addEventListener('click',()=>{for(const k in S.chk)if(/^h\d/.test(k))delete S.chk[k];save();marks()});
 
 
 // дневник
@@ -644,11 +717,11 @@ renderDiary();
 
 // вкладки
 function route(){
-  const h=(location.hash||'#diary').slice(1),id=['diary','view','layers','blocks','hard'].includes(h)?h:'diary';
+  const h=(location.hash||'#diary').slice(1),id=['diary','view','layers','blocks','goals'].includes(h)?h:'diary';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('chips').classList.toggle('off',id=='hard'||id=='diary');
-  $('sub').textContent=id=='hard'?'План на хардкор':id=='diary'?'Записи и скриншоты из мира':get(S.b).b.name;
+  $('chips').classList.toggle('off',id=='goals'||id=='diary');
+  $('sub').textContent=id=='goals'?'Достижения и цели':id=='diary'?'Записи и скриншоты из мира':get(S.b).b.name;
   requestAnimationFrame(()=>{drawFront();drawTop();drawGrid()});
 }
 addEventListener('hashchange',route);
