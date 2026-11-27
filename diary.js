@@ -70,17 +70,17 @@ window.DIARY={
      text:"Итог похода: стак железа, 20 угля, 5 золота, 6 лазурита и, конечно же, 1 алмаз.",
      images:["diary/d6-loot-1.jpg"]},
 
-    {day:8,n:1,size:"m",date:"27 ноября",tag:"Пополнение",title:"Мама в игре",
+    {day:7,n:1,size:"m",date:"27 ноября",tag:"Пополнение",title:"Мама в игре",
      text:"К моему выживанию присоединилась мама. Она будет помогать мне, и время от времени будем выживать вместе.",
      images:["diary/d8-mom-1.jpg","diary/d8-mom-2.jpg"]},
 
-    {day:9,n:1,size:"s",date:"27 ноября",title:"Белый медведь",
+    {day:7,n:2,size:"s",date:"27 ноября",title:"Белый медведь",
      text:"Продолжил исследовать зимний биом и наткнулся на белого медведя. Он недовольно рычал на меня.",
      images:["diary/d9-bear-2.jpg","diary/d9-bear-1.jpg","diary/d9-bear-3.jpg","diary/d9-bear-4.jpg","diary/d9-bear-5.jpg"]},
-    {day:9,n:2,size:"l",date:"27 ноября",type:"milestone",title:"Железная броня!",
+    {day:8,n:1,size:"l",date:"27 ноября",type:"milestone",title:"Железная броня!",
      text:"Наконец-то у меня полный комплект железной брони!",
      images:["diary/d9-armor-1.jpg"]},
-    {day:9,n:3,size:"s",date:"27 ноября",tag:"Стройка",title:"Булыжник для дома",
+    {day:8,n:2,size:"s",date:"27 ноября",tag:"Стройка",title:"Булыжник для дома",
      text:"Добываю булыжник для постройки дома.",
      images:["diary/d9-cobble-1.jpg"]}
   ]
