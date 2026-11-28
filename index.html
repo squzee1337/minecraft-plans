@@ -153,6 +153,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sp:hover,.sp:focus-visible{transform:rotate(calc(var(--r) * .25)) translateY(-8px) scale(1.08);z-index:50!important;box-shadow:0 12px 26px rgba(0,0,0,.38)}
 .scatter.dealt .sp{animation:deal .6s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:var(--d,0ms)}
 .scatter .badge{position:absolute;right:-6px;bottom:-14px;z-index:60;background:var(--band);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ent.book{background:#efe3c2;border:3px solid #5a3519;border-radius:4px;box-shadow:inset 7px 0 0 #8e2a1c,0 3px 10px rgba(0,0,0,.18);color:#2e2414;padding:14px 16px 16px 24px;position:relative}
+.ent.book .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.ent.book .bh b{font:700 20px "Pixelify Sans",Rubik,sans-serif;color:#2e2414}
+.ent.book .bh span{font:500 13px "Pixelify Sans",Rubik,sans-serif;color:#6b5636;display:flex;gap:6px;align-items:center}
+.ent.book p{font:500 17px/1.45 "Pixelify Sans",Rubik,sans-serif;white-space:pre-line;margin:0}
+.ent.book::after{content:"";position:absolute;right:10px;bottom:8px;width:18px;height:12px;border:2px solid #b9a77f;border-left:0;border-top:0;transform:skewX(-20deg);opacity:.7}
+.parch{margin-top:6px}
+.parch summary{cursor:pointer;font-weight:500;padding:10px 2px;list-style:none;display:flex;gap:8px;align-items:center}
+.parch summary::-webkit-details-marker{display:none}
+.parch summary::before{content:"›";display:inline-block;transition:transform .2s;font-weight:700}
+.parch[open] summary::before{transform:rotate(90deg)}
+.parch .goalc{margin-top:10px}
 .ent.sz-l .ebody h3{font-size:24px}
 .ent.sz-m .stack{--px:9%}
 .ent.sz-s.img{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center}
@@ -829,7 +841,8 @@ renderGoals();
 function renderPlans(){
   let done=0,total=0,cur=0;
   const isDone=id=>PD.has(id)||!!S.chk[id];
-  const html=(PR.goals||[]).map((g,gi)=>{
+  const act=[],arch=[];
+  (PR.goals||[]).forEach((g,gi)=>{
     const its=g.items||[];let d=0;
     const steps=its.map(it=>{const ok=isDone(it.id),fx=PD.has(it.id);total++;if(ok){done++;d++}
       return `<li><label><input type="checkbox" ${fx?'checked disabled':`data-p="${it.id}" ${ok?'checked':''}`}><span class="sn">${esc(it.id.slice(1))}</span><span class="st">${esc(it.t)}${fx?'<span class="saved">сохранено</span>':''}${it.hint?`<span class="hint">${esc(it.hint)}</span>`:''}</span>${it.img?`<button type="button" class="gthumb" data-open="${esc(it.open||'')}" aria-label="Открыть постройку"><img src="${esc(it.img)}" alt="" loading="lazy"></button>`:'<span></span>'}</label></li>`}).join('');
@@ -837,10 +850,12 @@ function renderPlans(){
     if(its.length){gd=d==its.length}else{gd=isDone(g.id);total++;if(gd)done++}
     if(!gd&&!cur)cur=gi+1;
     const pct=its.length?d/its.length*100:(gd?100:0);
-    return `<div class="card goalc ${gd?'done':''}"><div class="gh"><span class="gnum">${gd?'✓':gi+1}</span><div><h3>${esc(g.title)}</h3><div class="prog"><i style="width:${pct}%"></i></div><small>${its.length?`${d} из ${its.length} шагов`:gd?'выполнено':'не начато'}</small></div></div>`+
+    const card=`<div class="card goalc ${gd?'done':''}"><div class="gh"><span class="gnum">${gd?'✓':gi+1}</span><div><h3>${esc(g.title)}</h3><div class="prog"><i style="width:${pct}%"></i></div><small>${its.length?`${d} из ${its.length} шагов`:gd?'выполнено':'не начато'}</small></div></div>`+
       (its.length?`<ul class="steps2">${steps}</ul>`:`<label class="single"><input type="checkbox" ${PD.has(g.id)?'checked disabled':`data-p="${g.id}" ${gd?'checked':''}`}><span>Готово${PD.has(g.id)?'<span class="saved">сохранено</span>':''}</span></label>`)+
-      (g.img?`<button type="button" class="gbig" data-open="${esc(g.open||'')}" aria-label="Открыть постройку"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"></button>`:'')+`</div>`}).join('');
-  $('plist').innerHTML=html||'<div class="card"><p>Целей пока нет.</p></div>';
+      (g.img&&!gd?`<button type="button" class="gbig" data-open="${esc(g.open||'')}" aria-label="Открыть постройку"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"></button>`:'')+`</div>`;
+    (gd?arch:act).push(card)});
+  const html=(act.join('')||'<div class="card"><p>Все цели выполнены! Напиши Claude новые — он добавит их сюда.</p></div>')+(arch.length?`<details class="parch"><summary>Выполненные цели: ${arch.length}</summary>${arch.join('')}</details>`:'');
+  $('plist').innerHTML=html;
   $('pdone').textContent=done;$('pof').textContent=`из ${total} шагов`;$('pcur').textContent=cur||'✓';
 }
 document.addEventListener('change',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p){S.chk[p]=e.target.checked;save();renderPlans()}});
@@ -863,7 +878,7 @@ function renderDiary(){
   $('wname').textContent=D.world||'Хардкор-выживание';
   const old=S.ord=='old';
   document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ord=='old')==old));
-  const list=(D.entries||[]).slice().sort((a,b)=>((b.day-a.day)||((b.n||0)-(a.n||0)))*(old?-1:1));
+  const list=(D.entries||[]).slice().sort((a,b)=>{if(a.day==b.day&&(a.type=='book')!=(b.type=='book'))return a.type=='book'?-1:1;return((b.day-a.day)||((b.n||0)-(a.n||0)))*(old?-1:1)});
   ENT=list;
   const dead=list.some(e=>e.type=='death');
   $('dday').textContent=Math.max(D.today||1,list.length?Math.max(...list.map(e=>e.day)):1);
@@ -874,6 +889,7 @@ function renderDiary(){
   let o='<div class="tl">',last=null;
   for(const [i,e] of list.entries()){
     if(e.day!==last){o+=`<div class="dayh">День ${esc(e.day)}${e.date?`<small>${esc(e.date)}</small>`:''}</div>`;last=e.day}
+    if(e.type=='book'){o+=`<article class="ent book"><div class="bh"><b>День ${esc(e.label||e.day)}</b><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 13 3l1 1L3 15z" fill="#6b5636"/><path d="M11 1h4v4l-2 0-2-2z" fill="#6b5636"/></svg>Страница из книги</span></div><p>${esc(e.text||'')}</p></article>`;continue}
     const imgs=e.images||[],sz=e.size||'m';
     o+=`<article class="ent sz-${sz} ${imgs.length?'img':''} ${e.type=='milestone'?'gold':e.type=='death'?'death':''}">`;
     if(imgs.length&&e.layout=='scatter'){const n=imgs.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),h=hsh((e.title||'')+e.day);
