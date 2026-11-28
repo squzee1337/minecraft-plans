@@ -58,7 +58,10 @@ p{margin:0}
 .front{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:linear-gradient(light-dark(#cfe6f5,#16263a),light-dark(#eef6fb,#1b2f3d))}
 .topv{aspect-ratio:16/10;border-radius:8px;background:light-dark(#7fb05a,#2b4a2a)}
 .photo{margin:0;border-radius:8px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-.photo img{display:block;width:100%;height:auto;max-height:70svh;object-fit:cover}
+.photo img{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;background:light-dark(#ece7da,#101814)}
+.pz{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pz .zi{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font:500 14px Rubik,sans-serif;padding:7px 12px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.pz:hover .zi{background:rgba(0,0,0,.8)}
 .photo figcaption{padding:8px 12px;font-size:13px;color:var(--mut)}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px}
 .big{font:700 clamp(38px,9vw,56px)/1 "Pixelify Sans",sans-serif;color:var(--gold)}
@@ -704,7 +707,7 @@ function renderBuild(){
   $('bcat').textContent=catName(b.cat)+(plan?' · есть план':' · идея');
   $('bname').textContent=b.name;$('bdesc').textContent=b.desc;$('bnote').textContent=b.note||'';
   const brief=plan&&bp!='view';$('bdesc').hidden=brief;$('bnote').hidden=brief||!b.note;
-  $('photo').innerHTML=b.photo&&!brief?`<figure class="photo"><img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy">${b.credit?`<figcaption>Автор: ${esc(b.credit)}</figcaption>`:''}</figure>`:'';
+  $('photo').innerHTML=b.photo&&!brief?`<figure class="photo"><button type="button" class="pz" data-zoom="${esc(b.photo)}" data-zt="${esc(b.name)}" aria-label="Открыть фото во весь экран"><img src="${esc(b.photo)}" alt="${esc(b.name)}" loading="lazy"><span class="zi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Во весь экран</span></button>${b.credit?`<figcaption>Автор: ${esc(b.credit)}</figcaption>`:''}</figure>`:'';
   $('bseg').hidden=!plan;
   document.querySelectorAll('[data-bp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bp==bp));
   $('pv').hidden=!plan||bp!='view';$('pl').hidden=!plan||bp!='layers';$('pb').hidden=!plan||bp!='blocks';$('pi').hidden=plan;
@@ -916,6 +919,8 @@ function lbShow(a){const im=$('lbimg');im.src=G[gi];im.alt=gt;$('lbc').innerHTML
   im.classList.remove('a-in','a-r','a-l');void im.offsetWidth;if(a)im.classList.add(a)}
 const lbGo=d=>{if(G.length<2)return;gi=(gi+d+G.length)%G.length;lbShow(d>0?'a-r':'a-l')};
 const lbClose=()=>{$('lb').classList.remove('on');$('lbimg').removeAttribute('src')};
+function lbOpenSrc(list,title,j){G=list;gi=j||0;gt=title||'';$('lb').classList.add('on');lbShow('a-in')}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z)lbOpenSrc([z.dataset.zoom],z.dataset.zt)});
 function lbOpen(i,j){const en=ENT[i];G=en.images||[];const ord=DK[(en.title||'')+en.day];gi=j!=null?j:ord?ord[0]:0;gt=en.title||'';$('lb').classList.add('on');lbShow('a-in')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gal]');if(b)lbOpen(+b.dataset.gal,b.dataset.j!=null?+b.dataset.j:null)});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-gal]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();lbOpen(+b.dataset.gal)}});
