@@ -884,7 +884,7 @@ function renderDiary(){
   $('wname').textContent=D.world||'Хардкор-выживание';
   const old=S.ord=='old';
   document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ord=='old')==old));
-  const sb=S.book!==false;$('showbook').checked=sb;
+  const sb=S.book===true;$('showbook').checked=sb;
   const list=(D.entries||[]).filter(e=>sb||e.type!='book').slice().sort((a,b)=>{if(a.day==b.day&&(a.type=='book')!=(b.type=='book'))return a.type=='book'?-1:1;return((b.day-a.day)||((b.n||0)-(a.n||0)))*(old?-1:1)});
   ENT=list;
   const dead=list.some(e=>e.type=='death');
