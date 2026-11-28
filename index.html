@@ -153,6 +153,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sp:hover,.sp:focus-visible{transform:rotate(calc(var(--r) * .25)) translateY(-8px) scale(1.08);z-index:50!important;box-shadow:0 12px 26px rgba(0,0,0,.38)}
 .scatter.dealt .sp{animation:deal .6s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:var(--d,0ms)}
 .scatter .badge{position:absolute;right:-6px;bottom:-14px;z-index:60;background:var(--band);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bktg{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 4px;font-weight:500;cursor:pointer}
 .ent.book{background:#efe3c2;border:3px solid #5a3519;border-radius:4px;box-shadow:inset 7px 0 0 #8e2a1c,0 3px 10px rgba(0,0,0,.18);color:#2e2414;padding:14px 16px 16px 24px;position:relative}
 .ent.book .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
 .ent.book .bh b{font:700 20px "Pixelify Sans",Rubik,sans-serif;color:#2e2414}
@@ -263,6 +264,7 @@ nav.tabs a{font-size:12px}
       </div>
       <div class="soil"></div>
     </div>
+    <label class="bktg"><input type="checkbox" id="showbook"> Показывать страницы из книги</label>
     <div class="seg" role="group" aria-label="Порядок записей"><button type="button" data-ord="new">Сначала новые</button><button type="button" data-ord="old">С самого начала</button></div>
     <div id="feed"></div>
   </section>
@@ -882,7 +884,8 @@ function renderDiary(){
   $('wname').textContent=D.world||'Хардкор-выживание';
   const old=S.ord=='old';
   document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ord=='old')==old));
-  const list=(D.entries||[]).slice().sort((a,b)=>{if(a.day==b.day&&(a.type=='book')!=(b.type=='book'))return a.type=='book'?-1:1;return((b.day-a.day)||((b.n||0)-(a.n||0)))*(old?-1:1)});
+  const sb=S.book!==false;$('showbook').checked=sb;
+  const list=(D.entries||[]).filter(e=>sb||e.type!='book').slice().sort((a,b)=>{if(a.day==b.day&&(a.type=='book')!=(b.type=='book'))return a.type=='book'?-1:1;return((b.day-a.day)||((b.n||0)-(a.n||0)))*(old?-1:1)});
   ENT=list;
   const dead=list.some(e=>e.type=='death');
   $('dday').textContent=Math.max(D.today||1,list.length?Math.max(...list.map(e=>e.day)):1);
@@ -908,6 +911,7 @@ function renderDiary(){
   document.querySelectorAll('[data-deck]').forEach(el=>{layDeck(el,+el.dataset.deck);deckIO&&deckIO.observe(el)});
   document.querySelectorAll('[data-sc]').forEach(el=>{deckIO&&deckIO.observe(el)});
 }
+$('showbook').addEventListener('change',e=>{S.book=e.target.checked;save();renderDiary()});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-ord]');if(o){S.ord=o.dataset.ord;save();renderDiary();return}});
 const DK={};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
