@@ -41,6 +41,7 @@ header p{margin:2px 0 0;opacity:.9;font-size:14px}
 .bcard small{display:block;padding:2px 10px 10px;color:var(--mut);font-size:12px}
 .back{justify-self:start;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:500 15px Rubik,sans-serif;cursor:pointer}
 .seg.seg3{grid-template-columns:repeat(3,1fr)}
+.sseg{margin-bottom:16px}.sseg button small{display:block;font-size:12px;opacity:.8;font-weight:400}.sseg button{line-height:1.2;padding:6px}
 .seg[hidden],#photo:empty{display:none}
 .pane{display:grid;gap:16px}
 .pane[hidden]{display:none}
@@ -254,6 +255,7 @@ nav.tabs a{font-size:12px}
 <body>
 <header><div class="in"><h1>Дневник выживания</h1><p id="sub"></p></div></header>
 <main>
+  <div class="seg sseg" id="sseg" role="group" aria-label="Сезон"></div>
   <section class="tab" id="diary">
     <div class="dhero">
       <h2 id="wname">Хардкор-выживание</h2>
@@ -352,6 +354,7 @@ nav.tabs a{font-size:12px}
 
 <script src="diary.js"></script>
 <script src="progress.js"></script>
+<script src="season2.js"></script>
 <script>
 {
 const T={
@@ -819,15 +822,25 @@ const GOALS=[
 ];
 const RANKS=[[0,'Новичок'],[60,'Выживший'],[150,'Фермер'],[300,'Искатель'],[550,'Ветеран'],[850,'Легенда хардкора']];
 const rarity=p=>p>=100?'r4':p>=50?'r3':p>=25?'r2':'r1';
-function diaryDay(){const e=(window.DIARY||{}).entries||[];return e.length?Math.max(...e.map(x=>x.day)):0}
-const PR=window.PROGRESS||{done:[],goals:[]};const PD=new Set(PR.done||[]);
+const SEAS=[{n:1,D:window.DIARY,P:window.PROGRESS},{n:2,D:window.DIARY2,P:window.PROGRESS2}].filter(x=>x.D);
+let SE,PR,PD;
+const ck=id=>SE.n==1?id:'s'+SE.n+':'+id;
+function setSeason(n){SE=SEAS.find(x=>x.n==n)||SEAS[SEAS.length-1];PR=SE.P||{done:[],goals:[]};PD=new Set(PR.done||[])}
+setSeason(S.season);
+function diaryDay(){const D=SE.D||{},e=D.entries||[];return Math.max(D.today||0,e.length?Math.max(...e.map(x=>x.day)):0)}
+function renderSeg(){
+  $('sseg').hidden=SEAS.length<2;
+  $('sseg').style.gridTemplateColumns=`repeat(${SEAS.length},1fr)`;
+  $('sseg').innerHTML=SEAS.map(x=>{const e=x.D.entries||[],d=Math.max(x.D.today||0,...e.map(y=>y.day)),dead=e.some(y=>y.type=='death');
+    return `<button type="button" data-season="${x.n}" aria-pressed="${x.n==SE.n}">Сезон ${x.n}<small>${dead?`погиб на ${d}-й день`:`идёт · день ${d}`}</small></button>`}).join('');
+}
 function renderGoals(){
   const dd=diaryDay(),f=S.gf||'all';
   document.querySelectorAll('[data-gf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gf==f));
   let score=0,done=0,total=0;
   $('glist').innerHTML=GOALS.map((cat,ci)=>{
     let cd=0;
-    const items=cat[2].map((g,gi)=>{const id=`g${ci}-${gi}`,auto=g[4]!=null,fixed=PD.has(id),ok=auto?dd>=g[4]:fixed||!!S.chk[id];total++;if(ok){done++;cd++;score+=g[3]}
+    const items=cat[2].map((g,gi)=>{const id=`g${ci}-${gi}`,auto=g[4]!=null,fixed=PD.has(id),ok=auto?dd>=g[4]:fixed||!!S.chk[ck(id)];total++;if(ok){done++;cd++;score+=g[3]}
       if(f=='open'&&ok)return'';
       return `<label class="goal ${rarity(g[3])} ${ok?'done':''}">${auto?`<input type="checkbox" ${ok?'checked':''} disabled aria-label="${esc(g[1])}">`:fixed?`<input type="checkbox" checked disabled aria-label="${esc(g[1])}">`:`<input type="checkbox" data-g="${id}" ${ok?'checked':''} aria-label="${esc(g[1])}">`}<span class="ic"><svg viewBox="0 0 28 28" aria-hidden="true">${ICON[g[0]]||''}</svg></span><span><b>${esc(g[1])}${fixed?'<span class="saved">сохранено</span>':''}</b><small>${esc(g[2])}${auto?` <span class="auto">· сейчас день ${dd}</span>`:''}</small></span><span class="pts">+${g[3]}</span></label>`}).join('');
     return items?`<div class="card gcat"><h3>${cat[0]}<span>${cd} из ${cat[2].length}</span></h3><p class="mut" style="margin-bottom:4px">${cat[1]}</p>${items}</div>`:'';
@@ -839,14 +852,14 @@ function renderGoals(){
   $('gbar').style.width=nx?((score-RANKS[r][0])/(nx[0]-RANKS[r][0])*100)+'%':'100%';
   $('gnext').textContent=nx?`до звания «${nx[1]}» ещё ${nx[0]-score} очков`:'высшее звание';
 }
-document.addEventListener('change',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){S.chk[g]=e.target.checked;save();renderGoals()}});
+document.addEventListener('change',e=>{const g=e.target.dataset&&e.target.dataset.g;if(g){S.chk[ck(g)]=e.target.checked;save();renderGoals()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){S.gf=b.dataset.gf;save();renderGoals()}});
 renderGoals();
 
 // цели
 function renderPlans(){
   let done=0,total=0,cur=0;
-  const isDone=id=>PD.has(id)||!!S.chk[id];
+  const isDone=id=>PD.has(id)||!!S.chk[ck(id)];
   const act=[],arch=[];
   (PR.goals||[]).forEach((g,gi)=>{
     const its=g.items||[];let d=0;
@@ -860,11 +873,11 @@ function renderPlans(){
       (its.length?`<ul class="steps2">${steps}</ul>`:`<label class="single"><input type="checkbox" ${PD.has(g.id)?'checked disabled':`data-p="${g.id}" ${gd?'checked':''}`}><span>Готово${PD.has(g.id)?'<span class="saved">сохранено</span>':''}</span></label>`)+
       (g.img&&!gd?`<button type="button" class="gbig" data-open="${esc(g.open||'')}" aria-label="Открыть постройку"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"></button>`:'')+`</div>`;
     (gd?arch:act).push(card)});
-  const html=(act.join('')||'<div class="card"><p>Все цели выполнены! Напиши Claude новые — он добавит их сюда.</p></div>')+(arch.length?`<details class="parch"><summary>Выполненные цели: ${arch.length}</summary>${arch.join('')}</details>`:'');
+  const html=(act.join('')||`<div class="card"><p>${(PR.goals||[]).length?'Все цели выполнены! Напиши Claude новые — он добавит их сюда.':'Целей на этот сезон пока нет. Напиши Claude, что хочешь сделать, — он добавит их сюда.'}</p></div>`)+(arch.length?`<details class="parch"><summary>Выполненные цели: ${arch.length}</summary>${arch.join('')}</details>`:'');
   $('plist').innerHTML=html;
-  $('pdone').textContent=done;$('pof').textContent=`из ${total} шагов`;$('pcur').textContent=cur||'✓';
+  $('pdone').textContent=done;$('pof').textContent=`из ${total} шагов`;$('pcur').textContent=cur||((PR.goals||[]).length?'✓':'—');
 }
-document.addEventListener('change',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p){S.chk[p]=e.target.checked;save();renderPlans()}});
+document.addEventListener('change',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p){S.chk[ck(p)]=e.target.checked;save();renderPlans()}});
 renderPlans();
 
 function marks(){
@@ -880,8 +893,8 @@ const HEART='<svg viewBox="0 0 9 8"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v
 const DEAD='<svg viewBox="0 0 9 8"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#555"/></svg>';
 let ENT=[];
 function renderDiary(){
-  const D=window.DIARY||{};
-  $('wname').textContent=D.world||'Хардкор-выживание';
+  const D=SE.D||{};
+  $('wname').textContent=SEAS.length>1?`Хардкор · Сезон ${SE.n}`:(D.world||'Хардкор-выживание');
   const old=S.ord=='old';
   document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ord=='old')==old));
   const sb=S.book===true;$('showbook').checked=sb;
@@ -959,6 +972,8 @@ let sx=null,sd=null;document.addEventListener('touchstart',e=>{const d=e.target.
 document.addEventListener('touchend',e=>{if(!sd||sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45){e.preventDefault();deckGo(sd,dx<0?1:-1)}sx=null;sd=null});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key=='Escape')lbClose();if(e.key=='ArrowRight')lbGo(1);if(e.key=='ArrowLeft')lbGo(-1)});
 renderDiary();
+renderSeg();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-season]');if(b){S.season=+b.dataset.season;save();setSeason(S.season);renderSeg();renderDiary();renderGoals();renderPlans()}});
 
 // вкладки
 function route(){
@@ -966,6 +981,7 @@ function route(){
   let h=(location.hash||'#diary').slice(1);
   if(['view','layers','blocks'].includes(h)){S.bp=h;S.bd=1;history.replaceState(null,'','#builds');h='builds'}
   const id=['diary','builds','ach','goals'].includes(h)?h:'diary';
+  $('sseg').style.display=id=='builds'?'none':'';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('sub').textContent=id=='ach'?'Достижения':id=='goals'?'Мои цели':id=='diary'?'Записи и скриншоты из мира':S.bd?item(S.b).name:'Каталог построек и идей';
