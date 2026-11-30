@@ -1,5 +1,5 @@
 // Сезон 2 — новый мир «Claude 2». Записи и цели второго сезона добавляются сюда.
-window.DIARY2={world:"Сезон 2",today:26,entries:[
+window.DIARY2={world:"Сезон 2",today:39,entries:[
     {day:1,n:1,size:"m",type:"milestone",date:"29 ноября",title:"Новый мир, новая история",
      text:"Новый мир, новая история. Появились рядом с разрушенным порталом.",
      images:["diary/s2d1-start-1.jpg"]},
@@ -50,14 +50,47 @@ window.DIARY2={world:"Сезон 2",today:26,entries:[
      images:["diary/s2d22-store-1.jpg", "diary/s2d22-store-2.jpg", "diary/s2d22-store-3.jpg"]},
     {day:25,n:1,size:"m",date:"29 ноября",tag:"Ресурсы",title:"12 стаков брёвен",
      text:"Пошёл добывать дерево — добыл 12 стаков брёвен.",
-     images:["diary/s2d25-wood-1.jpg"]}
+     images:["diary/s2d25-wood-1.jpg"]},
+    {day:31,n:1,size:"m",type:"milestone",date:"30 ноября",title:"Комната зачарований",
+     text:"Сделал комнату зачарований и зачаровал кирку. Выпали не самые удачные чары, просто «Эффективность IV», но ресурсы уже заканчивались — пришлось спуститься в шахту.",
+     images:["diary/s2d31-ench-1.jpg"]},
+    {day:33,n:1,size:"m",date:"30 ноября",tag:"Шахта",title:"Комната в шахте",
+     text:"Сделал комнату в шахте, чтобы не выходить бесконечно на поверхность: можно оставить добытое и копать дальше.",
+     images:["diary/s2d33-room-1.jpg", "diary/s2d33-room-2.jpg"]},
+    {day:34,n:1,size:"l",type:"milestone",date:"30 ноября",title:"Огромная пещера",
+     text:"Пока копал свою шахту, нашёл огромную пещеру. Очень красивая — не знаю, как называется это явление с растительностью, но выглядит просто шикарно. За эту вылазку нашёл 30 алмазов, а изучил пещеру лишь на малую часть.",
+     images:["diary/s2d34-cave-1.jpg", "diary/s2d34-cave-2.jpg", "diary/s2d34-cave-3.jpg", "diary/s2d34-cave-4.jpg"]},
+    {day:35,n:1,size:"s",date:"30 ноября",tag:"Находка",title:"Два спавнера",
+     text:"Нашёл два спавнера — паука и зомби. В будущем, может, сделаю из них фермы опыта.",
+     images:["diary/s2d35-spawn-1.jpg", "diary/s2d35-spawn-2.jpg"]},
+    {day:35,n:2,size:"l",date:"30 ноября",tag:"Находка",title:"Медный данж",
+     text:"Нашёл кое-что очень интересное — вроде бы медный данж. Не знаю, насколько это опасно и могу ли я сейчас туда идти.",
+     images:["diary/s2d35-trial-1.jpg", "diary/s2d35-trial-2.jpg"]},
+    {day:37,n:1,size:"s",date:"30 ноября",tag:"Тыковка",title:"Тыковка на крыше",
+     text:"Тыковка залезла на крышу.",
+     images:["diary/s2d37-fox-1.jpg"]},
+    {day:37,n:2,size:"m",date:"30 ноября",tag:"Обновление дома",title:"Комната зачарований лучше",
+     text:"Улучшил комнату зачарований находками из пещеры.",
+     images:["diary/s2d37-ench-1.jpg", "diary/s2d37-ench-2.jpg", "diary/s2d37-ench-3.jpg"]},
+    {day:38,n:1,size:"s",date:"30 ноября",tag:"Деревня",title:"Пополнение в деревне",
+     text:"В нашей деревне пополнение — 3 ребёнка-жителя.",
+     images:["diary/s2d38-kids-1.jpg", "diary/s2d38-kids-2.jpg", "diary/s2d38-kids-3.jpg"]},
+    {day:38,n:2,size:"m",date:"30 ноября",tag:"Ферма",title:"Ферма лавы",
+     text:"Сделал ферму лавы — топливо для печей.",
+     images:["diary/s2d38-lava-1.jpg", "diary/s2d38-lava-2.jpg"]}
 ]};
 window.PROGRESS2={
-  done:["p1","p2"],
+  done:["p1","p2","p3","p4","p5"],
   goals:[
     {id:"p1",title:"Найти деревню"},
     {id:"p2",title:"Построить стартовый дом",open:"s3",img:"plans/s3.png"},
     {id:"p3",title:"Доделать комнату зачарований"},
     {id:"p4",title:"Зачаровать кирку"},
-    {id:"p5",title:"Пойти в шахту за железом и алмазами"}
+    {id:"p5",title:"Пойти в шахту за железом и алмазами"},
+    {id:"p6",group:"Выживание",title:"Сделать два алмазных сета"},
+    {id:"p7",group:"Выживание",title:"Зачаровать инструменты"},
+    {id:"p8",group:"Выживание",title:"Зачаровать броню"},
+    {id:"p9",group:"Деревня",title:"Построить дом для жителей",open:"vhouse",img:"plans/vhouse.png"},
+    {id:"p10",group:"Деревня",title:"Сделать тропинки в деревне",open:"i23",img:"ideas/i23.jpg"},
+    {id:"p11",group:"Деревня",title:"Построить плавильню",open:"smelt",img:"plans/smelt.png"}
   ]};
