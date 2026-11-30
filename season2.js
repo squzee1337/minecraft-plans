@@ -92,5 +92,6 @@ window.PROGRESS2={
     {id:"p8",group:"Выживание",title:"Зачаровать броню"},
     {id:"p9",group:"Деревня",title:"Построить дом для жителей",open:"vhouse",img:"plans/vhouse.png"},
     {id:"p10",group:"Деревня",title:"Сделать тропинки в деревне",open:"i23",img:"ideas/i23.jpg"},
-    {id:"p11",group:"Деревня",title:"Построить плавильню",open:"smelt",img:"plans/smelt.png"}
+    {id:"p11",group:"Деревня",title:"Построить плавильню",open:"smelt",img:"plans/smelt.png"},
+    {id:"p12",group:"Приключения",title:"Пойти в испытательные палаты",hint:"Перед походом: полный алмазный сет, щит, еда, вода, блоки; без «Дурного предзнаменования»"}
   ]};

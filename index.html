@@ -1026,7 +1026,7 @@ function renderPlans(){
     if(its.length){gd=d==its.length}else{gd=isDone(g.id);total++;if(gd)done++}
     if(!gd)cur++;
     const pct=its.length?d/its.length*100:(gd?100:0);
-    const card=`<div class="card goalc ${gd?'done':''}"><div class="gh"><span class="gnum">${gd?'✓':gi}</span><div><h3>${esc(g.title)}</h3><div class="prog"><i style="width:${pct}%"></i></div><small>${its.length?`${d} из ${its.length} шагов`:gd?'выполнено':'не начато'}</small></div></div>`+
+    const card=`<div class="card goalc ${gd?'done':''}"><div class="gh"><span class="gnum">${gd?'✓':gi}</span><div><h3>${esc(g.title)}</h3>${g.hint&&!gd?`<span class="hint" style="display:block;margin:2px 0 6px">${esc(g.hint)}</span>`:''}<div class="prog"><i style="width:${pct}%"></i></div><small>${its.length?`${d} из ${its.length} шагов`:gd?'выполнено':'не начато'}</small></div></div>`+
       (its.length?`<ul class="steps2">${steps}</ul>`:`<label class="single"><input type="checkbox" ${PD.has(g.id)?'checked disabled':`data-p="${g.id}" ${gd?'checked':''}`}><span>Готово${PD.has(g.id)?'<span class="saved">сохранено</span>':''}</span></label>`)+
       (g.img&&!gd?`<button type="button" class="gbig" data-open="${esc(g.open||'')}" aria-label="Открыть постройку"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy"></button>`:'')+`</div>`;
     (gd?arch:act).push({grp,card})});
