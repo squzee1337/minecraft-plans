@@ -155,5 +155,5 @@ window.FATE2={
     {t:"Полстака золота",c:"#f2c230"}
   ],
   deaths:[
-    {day:66,title:"Шип в палатах",item:null}
+    {day:66,title:"Шип в палатах",item:1}
   ]};
