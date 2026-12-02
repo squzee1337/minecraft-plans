@@ -116,7 +116,7 @@ window.DIARY2={world:"Сезон 2",today:67,entries:[
      images:["diary/s2d66-death-1.jpg", "diary/s2d66-death-2.jpg", "diary/s2d66-death-3.jpg"]}
 ]};
 window.PROGRESS2={
-  done:["p1","p2","p3","p4","p5","p6","p9.1","p9.2","p13","g0-2","g2-2","g3-4","g3-5","g6-0","g6-2","g7-0","g7-1","g8-0","g9-0"],
+  done:["p1","p2","p3","p4","p5","p6","p9.1","p9.2","p13","g0-2","g2-2","g3-4","g3-5","g6-0","g6-2","g7-0","g7-1","g8-0","g9-0","g5-0"],
   goals:[
     {id:"p1",title:"Найти деревню"},
     {id:"p2",title:"Построить стартовый дом",open:"s3",img:"plans/s3.png"},
