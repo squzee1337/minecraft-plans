@@ -110,7 +110,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--band);margin:0}
 .mobs td:first-child{font-weight:500;width:34%}
 .note{background:var(--bg);border-radius:6px;padding:10px 12px;font-size:14px}
 .reset{margin-top:10px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;min-height:40px;padding:0 12px;font:14px Rubik,sans-serif;cursor:pointer}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 nav.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 2px 6px;min-height:60px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500}
 nav.tabs svg{width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--acc)}
@@ -135,6 +135,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ent{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .ent.gold{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
 .ent.death{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.ent.died{border-color:#8a8a90;box-shadow:inset 4px 0 0 #8a8a90}.ent.died .etag{background:color-mix(in srgb,#8a8a90 22%,transparent);color:var(--ink)}
+.wheelwrap{position:relative;width:min(320px,86vw);margin:6px auto 0}.wheelwrap svg{width:100%;display:block;transition:transform 4.2s cubic-bezier(.17,.67,.12,1)}
+.wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--red);z-index:2}
+.fitem{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.fitem b{display:block}.fitem small{color:var(--mut)}
+.btn{font:inherit;font-weight:600;font-size:17px;padding:12px 26px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer}.btn:disabled{opacity:.6}
+.fdot{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid rgba(0,0,0,.2)}
 .stack{--px:18px;position:relative;padding:16px var(--px) 22px}
 .deck{position:relative;aspect-ratio:16/10;cursor:zoom-in;outline-offset:6px}
 .pc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:7px solid #fbf8f1;border-bottom-width:18px;background:#d9d2c2;box-shadow:0 4px 12px rgba(0,0,0,.28);transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.9,.25,1.15),opacity .3s,box-shadow .3s;will-change:transform}
@@ -204,7 +210,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #lbn{right:10px;top:50%;margin-top:-26px}
 .lb .lbc{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font:500 15px Rubik,sans-serif;padding:0 16px}
 .lb .lbc b{font:700 18px "Pixelify Sans",sans-serif;display:block}
-nav.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 nav.tabs a{font-size:12px}
 .ghero{background:var(--band);color:#fff;border-radius:8px;padding:18px 16px 22px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 22px;align-items:end;position:relative;overflow:hidden}
 .ghero .k{font:700 clamp(36px,10vw,56px)/1 "Pixelify Sans",sans-serif;color:#f2d36b}
@@ -343,6 +349,20 @@ nav.tabs a{font-size:12px}
     <div id="plist" style="display:grid;gap:16px"></div>
     <p class="mut">Новые цели и шаги добавляет Claude — просто напиши, что хочешь сделать дальше.</p>
   </section>
+  <section class="tab" id="fate">
+    <div class="dhero">
+      <h2>Колесо жертвы</h2>
+      <div class="row"><div><div class="k" id="fdeaths">0</div><div class="l">смертей</div></div><div><div class="k" id="fburnt">0</div><div class="l">сожжено</div></div></div>
+      <div class="soil"></div>
+    </div>
+    <div class="card" id="fbox">
+      <p id="frule" class="mut" style="margin-top:0"></p>
+      <div class="wheelwrap"><div class="wptr" aria-hidden="true"></div><svg id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="Колесо жертвы"></svg></div>
+      <div id="fact" style="text-align:center;margin-top:14px"></div>
+    </div>
+    <h3 style="margin:22px 2px 10px">Что забрала смерть</h3>
+    <div id="flog" style="display:grid;gap:10px"></div>
+  </section>
 </main>
 <div class="lb" id="lb" role="dialog" aria-label="Фото"><img id="lbimg" alt=""><button type="button" id="lbp" aria-label="Предыдущее фото">‹</button><button type="button" id="lbn" aria-label="Следующее фото">›</button><button type="button" id="lbx" aria-label="Закрыть">×</button><div class="lbc" id="lbc"></div></div>
 
@@ -351,6 +371,7 @@ nav.tabs a{font-size:12px}
   <a href="#builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Постройки</a>
   <a href="#ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v3M8 20h8M9 17h6v3H9z"/></svg>Достижения</a>
   <a href="#goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Цели</a>
+  <a href="#fate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12l-6.4 6.4"/></svg>Жертва</a>
 </nav>
 
 <script src="diary.js"></script>
@@ -1141,7 +1162,7 @@ const DEAD='<svg viewBox="0 0 9 8"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1
 let ENT=[];
 function renderDiary(){
   const D=SE.D||{};
-  $('wname').textContent=SEAS.length>1?`Хардкор · Сезон ${SE.n}`:(D.world||'Хардкор-выживание');
+  $('wname').textContent=SEAS.length>1?(SE.n==2&&window.FATE2?'Выживание · Сезон 2':`Хардкор · Сезон ${SE.n}`):(D.world||'Хардкор-выживание');
   const old=S.ord=='old';
   document.querySelectorAll('[data-ord]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ord=='old')==old));
   const sb=S.book===true;$('showbook').checked=sb;
@@ -1151,21 +1172,21 @@ function renderDiary(){
   $('dday').textContent=Math.max(D.today||1,list.length?Math.max(...list.map(e=>e.day)):1);
   $('dcount').textContent=list.length;
   $('hearts').innerHTML=dead?DEAD:HEART;
-  $('lifel').textContent=dead?'мир окончен':'одна жизнь';
+  const FT=SE.n==2?window.FATE2:null;$('lifel').textContent=dead?'мир окончен':FT&&FT.deaths.length?`смертей: ${FT.deaths.length}`:'одна жизнь';
   if(!list.length){$('feed').innerHTML=`<div class="card empty"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" fill="#9b6a3b"/><rect x="2" y="3" width="12" height="2" fill="#6e4b2a"/><rect x="4" y="7" width="8" height="1" fill="#e9dcc0"/><rect x="4" y="9" width="6" height="1" fill="#e9dcc0"/><rect x="4" y="11" width="7" height="1" fill="#e9dcc0"/><rect x="12" y="1" width="2" height="6" fill="#f2b632"/></svg><h3>Дневник пока пуст</h3><p class="mut" style="margin:6px 0 14px">Первая запись появится, когда пришлёшь скрин.</p><ol class="how" style="text-align:left;max-width:26em;margin:auto"><li>Сделай скриншот в игре (F2 на Java).</li><li>Кинь его в чат Claude.</li><li>Напиши номер дня и пару слов о моменте.</li></ol></div>`;return}
   let o='<div class="tl">',last=null;
   for(const [i,e] of list.entries()){
     if(e.day!==last){o+=`<div class="dayh">День ${esc(e.day)}${e.date?`<small>${esc(e.date)}</small>`:''}</div>`;last=e.day}
     if(e.type=='book'){o+=`<article class="ent book"><div class="bh"><b>День ${esc(e.label||e.day)}</b><span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 13 3l1 1L3 15z" fill="#6b5636"/><path d="M11 1h4v4l-2 0-2-2z" fill="#6b5636"/></svg>Страница из книги</span></div><p>${esc(e.text||'')}</p></article>`;continue}
     const imgs=e.images||[],sz=e.size||'m';
-    o+=`<article class="ent sz-${sz} ${imgs.length?'img':''} ${e.type=='milestone'?'gold':e.type=='death'?'death':''}">`;
+    o+=`<article class="ent sz-${sz} ${imgs.length?'img':''} ${e.type=='milestone'?'gold':e.type=='death'?'death':e.type=='died'?'died':''}">`;
     if(imgs.length&&e.layout=='scatter'){const n=imgs.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),h=hsh((e.title||'')+e.day);
       const ph=0.46*0.625+0.06,ar=1/((rows-1)*ph*0.82+ph);
       o+=`<div class="scatter" data-sc="${i}" style="--ar:${ar.toFixed(3)}">${imgs.map((src,j)=>{const c=j%cols,r=Math.floor(j/cols),jx=((h*(j+5)*13)%9)-4,jy=((h*(j+7)*17)%7)-3,rot=((h*(j+3)*29)%17)-8;
         const l=(cols>1?c*54/(cols-1):27)+jx*.6,t=rows>1?(r/(rows-1))*(100-ph*ar*100)+jy*.6:5;
         return `<button type="button" class="sp" data-gal="${i}" data-j="${j}" aria-label="Открыть фото ${j+1}" style="--l:${l.toFixed(1)}%;--t:${t.toFixed(1)}%;--r:${rot}deg;--d:${j*60}ms;z-index:${10+((h+j*7)%9)}"><img src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy"></button>`}).join('')}<span class="badge">${n} фото</span></div>`}
     else if(imgs.length)o+=`<div class="stack" data-deck="${i}"><div class="deck" data-gal="${i}" role="button" tabindex="0" aria-label="Открыть фото: ${esc(e.title||'')}">${imgs.map((src,j)=>`<img class="pc" data-j="${j}" src="${esc(src)}" alt="${esc(e.title||'Скриншот')}" loading="lazy">`).join('')}</div>${imgs.length>1?`<button type="button" class="dnav dp" data-dn="-1" aria-label="Предыдущее фото">‹</button><button type="button" class="dnav dn" data-dn="1" aria-label="Следующее фото">›</button><span class="badge"><b>1</b> / ${imgs.length}</span>`:''}</div>`;
-    o+=`<div class="ebody">${e.type=='milestone'?'<span class="etag">Достижение</span>':e.type=='death'?'<span class="etag">Конец мира</span>':e.tag?`<span class="etag">${esc(e.tag)}</span>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></article>`;
+    o+=`<div class="ebody">${e.type=='milestone'?'<span class="etag">Достижение</span>':e.type=='death'?'<span class="etag">Конец мира</span>':e.type=='died'?'<span class="etag">Смерть</span>':e.tag?`<span class="etag">${esc(e.tag)}</span>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}</div></article>`;
   }
   $('feed').innerHTML=o+'</div>';
   document.querySelectorAll('[data-deck]').forEach(el=>{layDeck(el,+el.dataset.deck);deckIO&&deckIO.observe(el)});
@@ -1223,15 +1244,49 @@ renderSeg();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-season]');if(b){S.season=+b.dataset.season;save();setSeason(S.season);renderSeg();renderDiary();renderGoals();renderPlans()}});
 
 // вкладки
+function renderFate(){
+  const F=SE.n==2?window.FATE2:null;
+  if(!F){$('frule').textContent='В первом сезоне был хардкор: одна смерть — и конец мира. Колесо работает со второго сезона.';$('wheel').innerHTML='';$('fact').innerHTML='';$('flog').innerHTML='';$('fdeaths').textContent=(SE.D.entries||[]).some(e=>e.type=='death')?1:0;$('fburnt').textContent=0;return}
+  S.fate=S.fate||{};
+  const N=F.items.length,deaths=F.deaths||[];
+  const got=deaths.map((d,i)=>d.item!=null?d.item:S.fate['s2:'+i]);
+  $('fdeaths').textContent=deaths.length;$('fburnt').textContent=got.filter(x=>x!=null).length;
+  const pend=deaths.findIndex((d,i)=>got[i]==null);
+  const k=pend<0?deaths.length:pend,allow=Math.min(k+1,N-1);
+  $('frule').textContent=`После смерти крутишь колесо и сжигаешь в лаве то, что выпало. Чем больше смертей, тем больше ценных вещей на колесе: на ${k+1}-й смерти в игре первые ${allow+1} из ${N}.`;
+  const a=360/N;let w='';
+  F.items.forEach((it,i)=>{const s0=(i*a-90)*Math.PI/180,s1=((i+1)*a-90)*Math.PI/180,R=100,m=((i+.5)*a-90)*Math.PI/180,on=i<=allow;
+    w+=`<path d="M0 0L${R*Math.cos(s0)} ${R*Math.sin(s0)}A${R} ${R} 0 0 1 ${R*Math.cos(s1)} ${R*Math.sin(s1)}Z" fill="${on?it.c:'#bdbdbd'}" stroke="#2b2b2b" stroke-width="1.5" opacity="${on?1:.45}"/>`;
+    const tx=62*Math.cos(m),ty=62*Math.sin(m),rot=(i+.5)*a;
+    w+=`<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="600" fill="#1d1d21">${esc(it.t)}</text>`});
+  w+='<circle r="11" fill="#2b2b2b"/><circle r="5" fill="#d4a63a"/>';
+  $('wheel').innerHTML=w;
+  if(pend<0){$('fact').innerHTML=deaths.length?'<p class="mut">Все жертвы принесены. Береги жизнь!</p>':'<p class="mut">Пока ни одной смерти. Так держать!</p>';}
+  else $('fact').innerHTML=`<p style="margin:0 0 10px"><b>Смерть №${pend+1}</b> · день ${deaths[pend].day}${deaths[pend].title?' · '+esc(deaths[pend].title):''}</p><button type="button" class="btn" id="fspin">Крутить колесо</button>`;
+  $('flog').innerHTML=deaths.map((d,i)=>{const it=got[i]!=null?F.items[got[i]]:null;return `<div class="fitem"><span class="fdot" style="background:${it?it.c:'transparent'}"></span><div><b>Смерть №${i+1} · день ${d.day}</b><small>${esc(d.title||'')}${it?' — сожжено: '+esc(it.t):' — колесо ещё не крутили'}${it&&d.item==null?' (напиши Claude, он внесёт в дневник)':''}</small></div></div>`}).reverse().join('')||'<p class="mut">Пусто.</p>';
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#fspin'))return;
+  const F=window.FATE2,deaths=F.deaths,N=F.items.length;S.fate=S.fate||{};
+  const pend=deaths.findIndex((d,i)=>d.item==null&&S.fate['s2:'+i]==null);if(pend<0)return;
+  const allow=Math.min(pend+1,N-1),pick=Math.floor(Math.random()*(allow+1)),a=360/N;
+  const target=360*6+(360-(pick+.5)*a);
+  e.target.disabled=true;e.target.textContent='Крутится…';
+  const wh=$('wheel');wh.style.transition='none';wh.style.transform='rotate(0deg)';wh.getBoundingClientRect();
+  wh.style.transition='';wh.style.transform=`rotate(${target}deg)`;
+  setTimeout(()=>{S.fate['s2:'+pend]=pick;save();const keep=wh.style.transform;renderFate();wh.style.transition='none';wh.style.transform=keep;
+    $('fact').insertAdjacentHTML('afterbegin',`<p style="font-size:20px;margin:0 0 6px"><b>Сжечь: ${esc(F.items[pick].t)}</b></p><p class="mut" style="margin:0 0 10px">Брось в лаву и напиши Claude — он запишет жертву в дневник.</p>`)},4400);
+});
 function route(){
   $('lb').classList.remove('on');
   let h=(location.hash||'#diary').slice(1);
   if(['view','layers','blocks'].includes(h)){S.bp=h;S.bd=1;history.replaceState(null,'','#builds');h='builds'}
-  const id=['diary','builds','ach','goals'].includes(h)?h:'diary';
+  const id=['diary','builds','ach','goals','fate'].includes(h)?h:'diary';
   $('sseg').style.display=id=='builds'?'none':'';
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')=='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('sub').textContent=id=='ach'?'Достижения':id=='goals'?'Мои цели':id=='diary'?'Записи и скриншоты из мира':S.bd?item(S.b).name:'Каталог построек и идей';
+  if(id=='fate')renderFate();
+  $('sub').textContent=id=='fate'?'Колесо жертвы':id=='ach'?'Достижения':id=='goals'?'Мои цели':id=='diary'?'Записи и скриншоты из мира':S.bd?item(S.b).name:'Каталог построек и идей';
   if(id=='builds')renderBuild();
 }
 addEventListener('hashchange',route);
