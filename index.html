@@ -1266,18 +1266,20 @@ renderSeg();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-season]');if(b){S.season=+b.dataset.season;save();setSeason(S.season);renderSeg();renderDiary();renderGoals();renderPlans()}});
 
 // вкладки
+function fatePool(F,i){const ps=F.pools||[F.items],d=(F.deaths||[])[i],pi=d&&d.pool!=null?d.pool:(i>=(F.deaths||[]).length?ps.length-1:0);
+  const start=(F.deaths||[]).findIndex(x=>(x.pool||0)==pi);return{items:ps[pi],start:start<0?i:start}}
 function renderFate(){
   const F=SE.n==2?window.FATE2:null;
   if(!F){$('frule').textContent='В первом сезоне был хардкор: одна смерть — и конец мира. Колесо работает со второго сезона.';$('wheel').innerHTML='';$('fact').innerHTML='';$('flog').innerHTML='';$('fdeaths').textContent=(SE.D.entries||[]).some(e=>e.type=='death')?1:0;$('fburnt').textContent=0;return}
   S.fate=S.fate||{};
-  const N=F.items.length,deaths=F.deaths||[];
+  const deaths=F.deaths||[];
   const got=deaths.map((d,i)=>d.item!=null?d.item:S.fate['s2:'+i]);
   $('fdeaths').textContent=deaths.length;$('fburnt').textContent=got.filter(x=>x!=null).length;
   const pend=deaths.findIndex((d,i)=>got[i]==null);
-  const k=pend<0?deaths.length:pend,allow=Math.min(k+1,N-1);
-  $('frule').textContent=`После смерти крутишь колесо и сжигаешь в лаве то, что выпало. Чем больше смертей, тем больше ценных вещей на колесе: на ${k+1}-й смерти в игре первые ${allow+1} из ${N}.`;
+  const k=pend<0?deaths.length:pend,W=fatePool(F,k),N=W.items.length,allow=Math.min(k-W.start+1,N-1);
+  $('frule').textContent=`После смерти крутишь колесо и сжигаешь в лаве то, что выпало. Чем больше смертей, тем больше ценных вещей на колесе: сейчас в игре первые ${allow+1} из ${N}.`;
   const a=360/N;let w='';
-  F.items.forEach((it,i)=>{const s0=(i*a-90)*Math.PI/180,s1=((i+1)*a-90)*Math.PI/180,R=100,m=((i+.5)*a-90)*Math.PI/180,on=i<=allow;
+  W.items.forEach((it,i)=>{const s0=(i*a-90)*Math.PI/180,s1=((i+1)*a-90)*Math.PI/180,R=100,m=((i+.5)*a-90)*Math.PI/180,on=i<=allow;
     w+=`<path d="M0 0L${R*Math.cos(s0)} ${R*Math.sin(s0)}A${R} ${R} 0 0 1 ${R*Math.cos(s1)} ${R*Math.sin(s1)}Z" fill="${on?it.c:'#bdbdbd'}" stroke="#2b2b2b" stroke-width="1.5" opacity="${on?1:.45}"/>`;
     const tx=62*Math.cos(m),ty=62*Math.sin(m),rot=(i+.5)*a;
     w+=`<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="600" fill="#1d1d21">${esc(it.t)}</text>`});
@@ -1285,19 +1287,19 @@ function renderFate(){
   $('wheel').innerHTML=w;
   if(pend<0){$('fact').innerHTML=deaths.length?'<p class="mut">Все жертвы принесены. Береги жизнь!</p>':'<p class="mut">Пока ни одной смерти. Так держать!</p>';}
   else $('fact').innerHTML=`<p style="margin:0 0 10px"><b>Смерть №${pend+1}</b> · день ${deaths[pend].day}${deaths[pend].title?' · '+esc(deaths[pend].title):''}</p><button type="button" class="btn" id="fspin">Крутить колесо</button>`;
-  $('flog').innerHTML=deaths.map((d,i)=>{const it=got[i]!=null?F.items[got[i]]:null;return `<div class="fitem"><span class="fdot" style="background:${it?it.c:'transparent'}"></span><div><b>Смерть №${i+1} · день ${d.day}</b><small>${esc(d.title||'')}${it?' — сожжено: '+esc(it.t):' — колесо ещё не крутили'}${it&&d.item==null?' (напиши Claude, он внесёт в дневник)':''}</small></div></div>`}).reverse().join('')||'<p class="mut">Пусто.</p>';
+  $('flog').innerHTML=deaths.map((d,i)=>{const it=got[i]!=null?fatePool(F,i).items[got[i]]:null;return `<div class="fitem"><span class="fdot" style="background:${it?it.c:'transparent'}"></span><div><b>Смерть №${i+1} · день ${d.day}</b><small>${esc(d.title||'')}${it?' — сожжено: '+esc(it.t):' — колесо ещё не крутили'}${it&&d.item==null?' (напиши Claude, он внесёт в дневник)':''}</small></div></div>`}).reverse().join('')||'<p class="mut">Пусто.</p>';
 }
 document.addEventListener('click',e=>{
   if(!e.target.closest('#fspin'))return;
-  const F=window.FATE2,deaths=F.deaths,N=F.items.length;S.fate=S.fate||{};
+  const F=window.FATE2,deaths=F.deaths;S.fate=S.fate||{};
   const pend=deaths.findIndex((d,i)=>d.item==null&&S.fate['s2:'+i]==null);if(pend<0)return;
-  const allow=Math.min(pend+1,N-1),pick=Math.floor(Math.random()*(allow+1)),a=360/N;
+  const W=fatePool(F,pend),N=W.items.length,allow=Math.min(pend-W.start+1,N-1),pick=Math.floor(Math.random()*(allow+1)),a=360/N;
   const target=360*6+(360-(pick+.5)*a);
   e.target.disabled=true;e.target.textContent='Крутится…';
   const wh=$('wheel');wh.style.transition='none';wh.style.transform='rotate(0deg)';wh.getBoundingClientRect();
   wh.style.transition='';wh.style.transform=`rotate(${target}deg)`;
   setTimeout(()=>{S.fate['s2:'+pend]=pick;save();const keep=wh.style.transform;renderFate();wh.style.transition='none';wh.style.transform=keep;
-    $('fact').insertAdjacentHTML('afterbegin',`<p style="font-size:20px;margin:0 0 6px"><b>Сжечь: ${esc(F.items[pick].t)}</b></p><p class="mut" style="margin:0 0 10px">Брось в лаву и напиши Claude — он запишет жертву в дневник.</p>`)},4400);
+    $('fact').insertAdjacentHTML('afterbegin',`<p style="font-size:20px;margin:0 0 6px"><b>Сжечь: ${esc(W.items[pick].t)}</b></p><p class="mut" style="margin:0 0 10px">Брось в лаву и напиши Claude — он запишет жертву в дневник.</p>`)},4400);
 });
 function route(){
   $('lb').classList.remove('on');
